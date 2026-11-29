@@ -71,6 +71,8 @@ MPFB2 — free, open-source human character generator for Blender (4.2+).
 
 MCP for Blender — lets an AI agent build and edit 3D scenes in Blender.
 
+[GLSL Studies](https://github.com/gokayfem/glsl-studies) — 307 procedural WebGL2 shaders (water, terrain, fur, clouds, minerals, textiles) built from pure math, no textures (study/reference only: repo has no license).
+
 ## Images and video
 
 rembg — open-source background remover for images.
