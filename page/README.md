@@ -7,8 +7,7 @@ One public page that lists everything in this toolkit (skills, learning kits, th
 1. **Open the page.** Use the toolkit's GitHub Pages address (`https://<github-user>.github.io/websmith-toolkit/`). On iPhone you can add it to the Home Screen (Share, then Add to Home Screen); it then opens like an app, and the sliders button in the header takes you to Settings.
 2. **First run.** The first time, a short sheet asks for your name (for the "Hi, <name>" greeting). It is optional: Skip keeps a plain "Hi there". You can open it again from Settings > First-time setup.
 3. **Light or dark.** The page follows your device until you use the switch in the header.
-4. **Find my login (optional).** Settings > **Find my login** shows a message to send your own Websmith in chat. Your bot runs a small helper on your computer (`helper/find-my-login.sh`) and tells you whether Claude Code or Codex is signed in.
-5. **Clear my data** (Settings) removes everything this page saved in this browser and starts the first run again.
+4. **Clear my data** (Settings) removes everything this page saved in this browser and starts the first run again.
 
 **Privacy:** your data stays on this device. No analytics, no cookies, no tracking.
 

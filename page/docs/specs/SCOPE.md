@@ -8,7 +8,8 @@ These win over anything below.
 
 - E1. First-visit setup asks one optional question: the name. No theme question; the header light/dark switch is how the theme changes.
 - E2. No webhook: no "Connect your bot" settings, no `#setup=` link, no network call to any other origin. Retires items 11, 12, 18 to 27, 29, 30 and decisions D4, D5 and D14, and the webhook line in "What it is".
-- E3. No "Connect your AI agent" button or picker. Retires items 13 to 17. "Find my login" is now only a message the owner sends their own Websmith in chat.
+- E3. No "Connect your AI agent" button or picker. Retires items 13 to 17.
+- E4. No "Find my login" block or message in Settings. The helper stays in the repo for the owner's bot to run when asked in chat.
 - The "Connected" pill (toolkit sync status), hero, orb, cloth, header and list stay.
 
 ## What it is

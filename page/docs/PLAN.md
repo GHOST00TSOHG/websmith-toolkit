@@ -3,7 +3,7 @@
 Written in R1. Planning only. No code exists yet. SCOPE.md wins over this file. Where this plan proposes something that SCOPE.md does not say, it is marked **proposal** and listed in section 10 if it needs the owner's OK.
 
 **Retired on 2026-11-29 (owner):** everything below about a webhook, the webhook protocol (5.2), connection
-setup, the AI-agent or worker choice, Find my login through the page, chat, the Plan sheet and the status
+setup, the AI-agent or worker choice, Find my login anywhere in the page, chat, the Plan sheet and the status
 trail is history, not a plan or an instruction. The page connects to nothing. Current rules:
 `docs/specs/SCOPE.md` (Nov 29 decisions) and section 6.1f.
 
@@ -646,6 +646,13 @@ The list now has 87 items (48 skills, 5 learning kits as a new `kit` kind, 1 ani
 | typescript-best-practices | The settings record lost `webhook` and `agents`; the field-by-field parser drops them from old records. |
 | launch-gate | CSP `connect-src` is now `'self'`, enforced by `check-dist`. Privacy wording updated. `LAUNCH-CHECKLIST.md` current. |
 | `websmith-page` (toolkit skill) | Rewritten: the bot runs `find-my-login` only when asked in chat. |
+
+### 6.1g R7 follow-up: no login block in Settings (Nov 29 2026)
+
+| Skill | Where it was applied |
+|---|---|
+| blast-radius | Every mention of the Settings block updated in one change: `sheets/settings.ts`, `sheets.css` (the code style and the between-section divider had no other user), `main.ts`, `setup.spec.ts`, the docs, the helper notes and the bot skill. |
+| `websmith-page` (toolkit skill) | No longer says the page shows a message; still tells the bot how to run the helper when asked in chat. |
 
 ### 6.2 Demo plan by kind (retired in R6)
 

@@ -40,7 +40,7 @@ Short on purpose. When this and `docs/specs/SCOPE.md` disagree, SCOPE wins.
 ## Security and privacy
 - The page is public and so is everything in `dist/`: no secrets in the bundle, repo or history.
 - The page takes no keys, addresses or logins, and sends nothing. Data from removed features (an old webhook, connected tools) is dropped on load.
-- Find my login: the page only shows the message to send your own Websmith; the owner asks in chat. The helper keeps exit codes only and never reads tokens or credential files. The page never runs anything.
+- The login helper (`helper/find-my-login.sh`) is for the owner's bot, run only when the owner asks in chat; the page does not mention it in its UI. It keeps exit codes only and never reads tokens or credential files. The page never runs anything.
 - "Clear my data" removes exactly this page's keys (the github.io origin is shared with the owner's other Pages sites).
 
 ## Before committing

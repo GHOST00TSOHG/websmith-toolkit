@@ -13,11 +13,7 @@ The page does not connect to you or to anything else. It has no server, no analy
 
 ## find-my-login
 
-A web page cannot see what is installed on a computer, so the page's **Settings > Find my login** shows the owner a message to send you:
-
-> Run the find-my-login helper from the Websmith toolkit (page/helper/find-my-login.sh) on my computer and tell me what it says.
-
-Run the helper from this repository on the owner's own computer:
+When the owner asks you in chat whether Claude Code or Codex is signed in, run the helper from this repository on the owner's own computer:
 
 ```sh
 sh page/helper/find-my-login.sh

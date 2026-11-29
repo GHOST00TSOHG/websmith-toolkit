@@ -20,7 +20,7 @@ A static public page inside the open-source `websmith-toolkit` repo (this folder
 - Self-host every asset. No CDNs. The page makes no network calls beyond loading its own files (`connect-src 'self'`).
 - Settings (name, theme) live only in the browser (`ws.settings` in localStorage). Never in the URL, logs, commits or tests (tests use fake values only).
 - First-visit setup asks only for the name. No theme question, webhook, setup link, key field or "Connect your AI agent" (removed by the owner; do not bring them back). No taglines or helper text.
-- Find my login is only a message to send your own Websmith; the helper runs when the owner asks in chat and never reads tokens or credential files; the page never runs commands.
+- Settings has no "Find my login" block or message (removed by the owner; do not bring it back). The bot runs `helper/find-my-login.sh` only when the owner asks in chat; it never reads tokens or credential files. The page never runs commands.
 - Every list item has one plain-English line (15 words max) in `content/descriptions.json`. `npm run check` enforces it.
 - No cards, per-item demos or row animations. Keep the hero, orb, cloth, header, Connected pill and list as they are. Sheets are plain DOM: no blur, filters, canvases or animation.
 - Reduced motion: calm crossfades, still canvases, no opening. iPhone safety: staged boot, at most one WebGL context, under 20 GPU layers and 40 MB at load.

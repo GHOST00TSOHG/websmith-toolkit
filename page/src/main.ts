@@ -57,7 +57,7 @@ if (orbHost !== null) {
   }
   stage(150, mountOrb);
 }
-// Settings (Find my login, first-time setup, Clear my data) and the first-run sheet load on demand.
+// Settings (first-time setup, Clear my data) and the first-run sheet load on demand.
 // The header button is the way to Settings in the installed app, which has no browser toolbar.
 document.getElementById("settings-open")?.addEventListener("click", () => {
   void import("./sheets/settings.ts").then((m) => m.openSettings());

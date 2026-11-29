@@ -33,13 +33,13 @@ test("Done saves the name for the greeting, leaves the theme alone, and the shee
   await expect(page.getByRole("dialog", { name: "Welcome" }).getByLabel("Your name")).toHaveValue("Robin");
 });
 
-test("Settings holds Find my login and this device, with nothing to fill in", async ({ page }) => {
+test("Settings holds only this device, with nothing to fill in", async ({ page }) => {
   await page.goto("./");
   await expect(page.getByRole("button", { name: /Connect your AI agent/ })).toHaveCount(0);
   await page.locator("#settings-open").click();
   const sheet = page.getByRole("dialog", { name: "Settings" });
-  await expect(sheet.getByRole("heading", { level: 3 })).toHaveText(["Find my login", "This device"]);
-  await expect(sheet.getByText(/find-my-login helper/)).toBeVisible();
+  await expect(sheet.getByRole("heading", { level: 3 })).toHaveText(["This device"]);
+  await expect(sheet.getByRole("button")).toHaveText(["", "First-time setup", "Clear my data"]); // the first is the Close icon
   await expect(sheet.locator("input, textarea, select, details")).toHaveCount(0);
   await expect(sheet.getByText(/webhook/i)).toHaveCount(0);
 });
