@@ -65,6 +65,10 @@ Scripts are idempotent. They check for an existing install before downloading, a
 
 Parakeet — NVIDIA's open-source speech-to-text model for on-device dictation.
 
+## 3D characters
+
+MPFB2 — free, open-source human character generator for Blender (4.2+).
+
 ## Licences
 
 Files in this repository are MIT (see `LICENSE`), except where a bundled third-party file carries its own licence.
