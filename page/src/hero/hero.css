@@ -1,4 +1,4 @@
-/* Hero: the orb front and centre, the greeting under it, then the name field and Connect. */
+/* Hero: the orb front and centre, the greeting under it, then the name field. */
 .hero-orb {
   --orb: min(84vw, 46svh, 420px);
   position: relative;
@@ -66,20 +66,4 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--sp-3);
-}
-.connect-btn {
-  min-height: 56px;
-  padding: 0 var(--sp-5) 0 var(--sp-4);
-  font-size: 1.05rem;
-  font-weight: 600;
-  border-radius: var(--r-pill);
-  overflow: hidden;
-}
-.connect-glyph {
-  position: relative;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #ffffff, #9ff3ff 35%, #4de3ff 60%, transparent 62%);
-  box-shadow: 0 0 12px #9ff3ff;
 }

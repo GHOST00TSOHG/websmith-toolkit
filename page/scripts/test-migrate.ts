@@ -1,7 +1,7 @@
 // Unit tests for the settings migration (src/core/migrate.ts). Plain Node through tsx, no browser.
 // Run by `npm run check`.
 import assert from "node:assert/strict";
-import { DEFAULT_SETTINGS, migrate, parseWebhookKey, parseWebhookUrl, SETTINGS_KEY, type MigrationPlan } from "../src/core/migrate.ts";
+import { DEFAULT_SETTINGS, migrate, SETTINGS_KEY, type MigrationPlan } from "../src/core/migrate.ts";
 
 const tests: [string, () => void][] = [];
 const test = (name: string, fn: () => void): void => {
@@ -41,8 +41,6 @@ test("every old ws.v1 value is carried over, nothing lost", () => {
     schemaVersion: 2,
     name: "Sam Lee",
     theme: "light",
-    webhook: { url: "https://bot.example.test/hook", key: "test-key-123" },
-    agents: ["claude"],
     firstRunDone: true,
     seen: true,
     lastSync: "2026-11-24T18:05:00.000Z",
@@ -60,10 +58,8 @@ test("it runs once: a second pass changes nothing", () => {
   assert.deepEqual([...once.keys()], [SETTINGS_KEY]);
 });
 
-test("a plain name key and a webhook URL with a separate key are understood", () => {
-  const plan = migrate(new Map([["ws.v1.name", "Ana"], ["ws.v1.webhook", "https://bot.example.test/h"], ["ws.v1.key", "k-1"]]));
-  assert.equal(plan.settings.name, "Ana");
-  assert.deepEqual(plan.settings.webhook, { url: "https://bot.example.test/h", key: "k-1" });
+test("a plain name key is understood", () => {
+  assert.equal(migrate(new Map([["ws.v1.name", "Ana"]])).settings.name, "Ana");
 });
 
 test("broken values are ignored, good ones next to them are kept", () => {
@@ -71,15 +67,11 @@ test("broken values are ignored, good ones next to them are kept", () => {
     ["ws.v1.profile", "{not json"],
     ["ws.v1.theme", "purple"],
     ["ws.v1.lastSync", "yesterday-ish"],
-    ["ws.v1.agent", "<script>"],
-    ["ws.v1.webhook", JSON.stringify({ url: "http://evil.example.test/", key: "k" })],
     ["ws.v1.toolkitSha", "abc123"],
   ]));
   assert.equal(plan.settings.name, null);
   assert.equal(plan.settings.theme, "system");
   assert.equal(plan.settings.lastSync, null);
-  assert.deepEqual(plan.settings.agents, []);
-  assert.equal(plan.settings.webhook, null, "plain http to another machine is refused");
   assert.equal(plan.settings.toolkitSha, "abc123");
   assert.equal(plan.settings.firstRunDone, true);
 });
@@ -117,22 +109,19 @@ test("a record from a newer page version is used but never overwritten", () => {
 });
 
 test("a bad field in the record falls back alone", () => {
-  const plan = migrate(new Map([[SETTINGS_KEY, JSON.stringify({ ...DEFAULT_SETTINGS, theme: 7, name: "Jo", agents: ["codex", "nope", "codex"] })]]));
+  const plan = migrate(new Map([[SETTINGS_KEY, JSON.stringify({ ...DEFAULT_SETTINGS, theme: 7, name: "Jo" })]]));
   assert.equal(plan.settings.theme, "system");
   assert.equal(plan.settings.name, "Jo");
-  assert.deepEqual(plan.settings.agents, ["codex"]);
 });
 
-test("webhook addresses: https only, http just for localhost, no name or password", () => {
-  assert.equal(parseWebhookUrl("https://bot.example.test/hook").ok, true);
-  assert.equal(parseWebhookUrl("http://localhost:8787/hook").ok, true);
-  assert.equal(parseWebhookUrl("http://127.0.0.1:8787/hook").ok, true);
-  assert.equal(parseWebhookUrl("http://bot.example.test/hook").ok, false);
-  assert.equal(parseWebhookUrl("https://user:pass@127.0.0.1/").ok, false);
-  assert.equal(parseWebhookUrl("javascript:alert(1)").ok, false);
-  assert.equal(parseWebhookUrl("").ok, false);
-  assert.equal(parseWebhookKey("abc def").ok, false);
-  assert.equal(parseWebhookKey(" abc ").ok, true);
+test("a webhook and connected tools saved by an earlier version are removed, the rest is kept", () => {
+  const kept = { ...DEFAULT_SETTINGS, name: "Kim", firstRunDone: true };
+  const old = { ...kept, webhook: { url: "https://bot.example.test/hook", key: "test-key-123" }, agents: ["claude"] };
+  const store: Store = new Map([[SETTINGS_KEY, JSON.stringify(old)], ["ws.v1.webhookKey", "test-key-123"]]);
+  const after = apply(store, migrate(store));
+  assert.deepEqual([...after.keys()], [SETTINGS_KEY]);
+  assert.deepEqual(JSON.parse(after.get(SETTINGS_KEY) ?? ""), kept);
+  assert.equal(migrate(after).write, false);
 });
 
 let failed = 0;

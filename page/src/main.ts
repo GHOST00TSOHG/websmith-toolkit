@@ -4,8 +4,6 @@ import { mountFilters } from "./list/filters.ts";
 import { readRows } from "./list/model.ts";
 import { mountSyncStatus } from "./connect/status.ts";
 import { canRemember, settings, updateSettings } from "./core/settings.ts";
-import { handleSetupLink, SETUP_NOTICE } from "./core/setup-link.ts";
-import { h } from "./core/dom.ts";
 import { seedFromLocation } from "./core/rng.ts";
 import { mountGreeting } from "./hero/greeting.ts";
 import { followSystemTheme } from "./theme/theme.ts";
@@ -15,14 +13,9 @@ import { holdStagesUntil, stage } from "./engine/stage.ts";
 import { playOpening } from "./opening/opening.ts";
 import { mountPower } from "./power/power.ts";
 
-// A one-time setup link from the owner's bot: cleared from the address first, then saved (before the
-// network policy below is narrowed to the saved bot).
-const setup = handleSetupLink(window, (webhook) => updateSettings({ webhook }));
 const root = document.documentElement;
 const seed = seedFromLocation();
 mountSafety();
-narrowNetworkToBot();
-if (setup !== "none") showSetupNotice(SETUP_NOTICE[setup], setup === "failed");
 root.dataset["display"] = isInstalled() ? "standalone" : "browser";
 
 // The opening plays first, over a static CSS veil that boot.js turned on before first paint. Every heavy
@@ -40,7 +33,6 @@ if (toggleSlot !== null) mountToggle(toggleSlot);
 followSystemTheme();
 mountSyncStatus();
 markScrolled();
-
 
 const list = document.getElementById("toolkit-list");
 if (list !== null) {
@@ -65,13 +57,11 @@ if (orbHost !== null) {
   }
   stage(150, mountOrb);
 }
-// Settings (the owner's webhook, Find my login, Clear my data) and the first-run sheet load on demand.
-// The header button is the way back to Settings in the installed app, which has no browser toolbar.
-const openSettings = (): void => {
+// Settings (Find my login, first-time setup, Clear my data) and the first-run sheet load on demand.
+// The header button is the way to Settings in the installed app, which has no browser toolbar.
+document.getElementById("settings-open")?.addEventListener("click", () => {
   void import("./sheets/settings.ts").then((m) => m.openSettings());
-};
-document.getElementById("connect-open")?.addEventListener("click", openSettings);
-document.getElementById("settings-open")?.addEventListener("click", openSettings);
+});
 if (needsFirstRun()) stage(250, () => import("./sheets/firstrun.ts").then((m) => m.openFirstRun()));
 
 // The woven banner: its stage comes after the hero; it then loads only near the screen.
@@ -103,29 +93,6 @@ function needsFirstRun(): boolean {
 /** Opened from the Home Screen (no browser toolbar). */
 function isInstalled(): boolean {
   return matchMedia("(display-mode: standalone)").matches || Reflect.get(navigator, "standalone") === true;
-}
-
-/** With a bot saved, a second CSP (policies only ever narrow) lets the page talk to that origin alone. */
-function narrowNetworkToBot(): void {
-  const hook = settings().webhook;
-  if (hook === null) return;
-  const origin = new URL(hook.url).origin;
-  const meta = document.createElement("meta");
-  meta.httpEquiv = "Content-Security-Policy";
-  meta.content = `connect-src 'self' ${origin}`;
-  meta.dataset["narrow"] = origin;
-  document.head.append(meta);
-}
-
-/** A short plain notice after a setup link, with a button to close it. No animation. */
-function showSetupNotice(text: string, failed: boolean): void {
-  const close = h("button", { class: "setup-notice-close", text: "Close", attrs: { type: "button" } });
-  const notice = h("div", { class: "setup-notice", attrs: { role: "status", "data-tone": failed ? "error" : "info" } }, [
-    h("p", { text }),
-    close,
-  ]);
-  close.addEventListener("click", () => notice.remove());
-  document.body.append(notice);
 }
 
 /** html.scrolled once the page leaves the top: the header's solid band fades in behind the pill. */

@@ -16,11 +16,7 @@ test("the HTML carries no baked-in sync time @subpath", async ({ request }) => {
   expect(html).toMatch(/<time class="sync-time label" id="sync-time" data-sha="[0-9a-f]+"><\/time>/);
 });
 
-test("the pill shows this load's sync time, not a stale one, and a bot reply updates it @subpath", async ({ page }) => {
-  // The owner's bot, mocked: it answers Find my login. The key is a test value, never a real one.
-  await page.route("https://bot.example.test/hook", (route) =>
-    route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ v: 1, ok: true, data: { claude: "signed-in", codex: "not-installed" } }) }),
-  );
+test("the pill shows this load's sync time, not a stale one, and another tab's sync updates it @subpath", async ({ page }) => {
   // A stale value from an earlier visit, kept in the old ws.v1 key (migrated on load).
   await page.addInitScript(() => {
     if (sessionStorage.getItem("seeded") === null) {
@@ -33,17 +29,6 @@ test("the pill shows this load's sync time, not a stale one, and a bot reply upd
   const time = page.locator("#sync-time");
   await expect(time).toHaveText("1:05 PM");
   await expect(time).toHaveAttribute("datetime", /^2026-11-24T18:05:00\.\d{3}Z$/);
-
-  await page.clock.runFor(7 * 60_000); // seven minutes later
-  await page.locator("#settings-open").click();
-  await page.getByText("Connect your bot").click();
-  await page.getByLabel("Webhook address").fill("https://bot.example.test/hook");
-  await page.getByLabel("Key").fill("test-key-not-real");
-  await page.getByRole("button", { name: "Save", exact: true }).click();
-  await page.getByRole("button", { name: "Find my login" }).click();
-  await expect(page.getByText("Found Claude, connect?")).toBeVisible();
-  await expect(time).toHaveText("1:12 PM");
-  await page.keyboard.press("Escape");
 
   // Another tab syncing updates this one too.
   await page.evaluate(syncFromAnotherTab, "2026-11-24T18:30:00.000Z");

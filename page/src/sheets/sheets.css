@@ -52,40 +52,9 @@
   display: grid;
   gap: var(--sp-1);
 }
-.sheet-field label,
-.sheet legend {
+.sheet-field label {
   font-size: var(--fs-sm);
   font-weight: 500;
-}
-.sheet fieldset {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  display: grid;
-  gap: var(--sp-2);
-}
-.sheet-choices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
-}
-.sheet-choice {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  min-height: var(--tap);
-  padding: 0 var(--sp-4);
-  border-radius: var(--r-chip);
-  border: 1px solid var(--rim-hi);
-  background: var(--surface);
-  cursor: pointer;
-}
-.sheet-choice:has(input:checked) {
-  border-color: var(--line);
-}
-.sheet-choice input {
-  accent-color: var(--line);
-  margin: 0;
 }
 .sheet-row {
   display: flex;
@@ -94,14 +63,6 @@
 }
 .sheet-row-end {
   justify-content: flex-end;
-}
-.sheet-status {
-  min-height: 1.4em;
-  color: var(--text-dim);
-  font-size: var(--fs-sm);
-}
-.sheet-status[data-tone="error"] {
-  color: var(--danger);
 }
 .sheet-code {
   display: block;
@@ -116,41 +77,10 @@
   overflow-wrap: anywhere;
   user-select: all;
 }
-.sheet textarea.field {
-  min-height: 88px;
-  padding: var(--sp-3) var(--sp-4);
-  font-family: var(--font-mono);
-  font-size: 16px;
-  resize: vertical;
-}
-.sheet-found {
-  display: grid;
-  gap: var(--sp-2);
-  padding: var(--sp-3);
-  border-radius: var(--r-chip);
-  border: 1px solid var(--rim-hi);
-  background: var(--surface);
-}
-.sheet-states {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: var(--sp-1);
-  font-size: var(--fs-sm);
-}
 .btn-danger {
   color: var(--danger);
   border-color: color-mix(in srgb, var(--danger) 55%, var(--rim-hi));
 }
 .sheet .btn:hover {
   transform: none;
-}
-.sheet-details > summary {
-  cursor: pointer;
-  font-weight: 500;
-}
-.sheet-details[open] {
-  display: grid;
-  gap: var(--sp-2);
 }

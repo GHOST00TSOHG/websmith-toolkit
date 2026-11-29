@@ -1,6 +1,6 @@
 # Find my login helper
 
-`find-my-login.sh` tells the Websmith page whether Claude Code and Codex are signed in on your computer. A web page cannot see what is installed on your machine, so your own Websmith bot runs this script for you, on your computer, and passes back its one-line answer.
+`find-my-login.sh` says whether Claude Code and Codex are signed in on your computer. A web page cannot see what is installed on your machine, so you ask your own Websmith bot in chat; it runs this script for you, on your computer, and tells you the answer.
 
 ```sh
 sh page/helper/find-my-login.sh
@@ -25,6 +25,6 @@ Each value is `signed-in`, `signed-out` or `not-installed`.
 
 ## When it runs
 
-Only when you tap **Find my login** on the Websmith page, and only on your own computer. Nothing is detected automatically. The bot rules are in `skills/websmith-page/SKILL.md`.
+Only when you ask your bot in chat, and only on your own computer. **Settings > Find my login** on the Websmith page shows the message to send. Nothing is detected automatically. The bot rules are in `skills/websmith-page/SKILL.md`.
 
 POSIX `sh`, for macOS and Linux.

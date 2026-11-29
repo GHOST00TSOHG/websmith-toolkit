@@ -69,7 +69,6 @@ test("the page controls react: toggle, brand, Shut down, search, name form", asy
   await reacts(page, page.getByRole("searchbox"), "search", false);
   await page.getByRole("searchbox").fill("zzz");
   await reacts(page, page.getByRole("button", { name: "Clear" }), "Clear filters");
-  await reacts(page, page.getByRole("button", { name: "Connect your AI agent" }), "Connect your AI agent");
 });
 
 test("Wake reacts", async ({ page }) => {

@@ -24,7 +24,7 @@ The skill cards themselves (all ten) are on the page with a plain-English line a
 - `iphone-safari-touch-haptics`: switch-input haptics on the filter chips and the theme toggle, 44px taps, `touch-action`.
 - `procedural-fx-patterns`: builder sparks, cable packet trails and the card preview recipes.
 - `paper-particles-and-secondary-motion`: overshoot and settle on the ASCII lock-in and the sun dip.
-- `thinking-orbs` (vendored engine): the hero orb, the card previews and the agent picker orbs.
+- `thinking-orbs` (vendored engine): the hero orb and the card previews.
 
 ## R3 polish 3
 - procedural-and-physics-animation: fixed-timestep Verlet cloth with constraint projection (src/cloth/cloth.ts).

@@ -2,6 +2,11 @@
 
 Written in R1. Planning only. No code exists yet. SCOPE.md wins over this file. Where this plan proposes something that SCOPE.md does not say, it is marked **proposal** and listed in section 10 if it needs the owner's OK.
 
+**Retired on 2026-11-29 (owner):** everything below about a webhook, the webhook protocol (5.2), connection
+setup, the AI-agent or worker choice, Find my login through the page, chat, the Plan sheet and the status
+trail is history, not a plan or an instruction. The page connects to nothing. Current rules:
+`docs/specs/SCOPE.md` (Nov 29 decisions) and section 6.1f.
+
 ---
 
 ## 0. Owner decisions (2026-11-24): folded into the body in R2
@@ -632,6 +637,15 @@ skill's "Card shows" column above no longer applies: each item now shows its one
 | `websmith-page` (new toolkit skill) | `../skills/websmith-page/SKILL.md`: the bot side of the webhook, `find-my-login` and `connect-agent`. |
 
 The list now has 87 items (48 skills, 5 learning kits as a new `kit` kind, 1 animation, 29 motion, 4 installers), generated from the repo root at build time. Other skills: as in 6.1d.
+
+### 6.1f Round R7 "simpler template" (Nov 29 2026)
+
+| Skill | Where it was applied |
+|---|---|
+| blast-radius | Every caller of the removed features found and updated in one change: `main`, both sheets and their CSS, `migrate`, `status`, `theme`, `index.html` (CSP and footer), `check-dist`, the specs `setup`, `sync-time`, `csp`, `network`, `reacts`, the docs, the helper notes and the bot skill. |
+| typescript-best-practices | The settings record lost `webhook` and `agents`; the field-by-field parser drops them from old records. |
+| launch-gate | CSP `connect-src` is now `'self'`, enforced by `check-dist`. Privacy wording updated. `LAUNCH-CHECKLIST.md` current. |
+| `websmith-page` (toolkit skill) | Rewritten: the bot runs `find-my-login` only when asked in chat. |
 
 ### 6.2 Demo plan by kind (retired in R6)
 

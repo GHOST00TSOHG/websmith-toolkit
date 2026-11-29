@@ -1,8 +1,8 @@
 #!/bin/sh
 # find-my-login.sh: says whether Claude Code and Codex are signed in on THIS computer.
 #
-# Run by the owner's own Websmith bot, on the owner's own machine, only when the owner taps
-# "Find my login" on the Websmith page. Prints exactly one JSON line, for example:
+# Run by the owner's own Websmith bot, on the owner's own machine, only when the owner asks for it
+# in chat. Prints exactly one JSON line, for example:
 #   {"claude":"signed-in","codex":"not-installed"}
 # Each value is signed-in, signed-out or not-installed.
 #

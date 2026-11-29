@@ -36,23 +36,12 @@ export function section(title: string, children: readonly Node[]): HTMLElement {
   return h("section", { class: "sheet-section" }, [h("h3", { text: title }), ...children]);
 }
 
-/** A labelled field. `type: "password"` keeps the key hidden on screen. */
-export function field(id: string, label: string, input: { type: string; value?: string; autocomplete?: string; inputmode?: string }): {
-  wrap: HTMLElement;
-  input: HTMLInputElement;
-} {
-  const el = h("input", {
-    class: "field",
-    attrs: { id, type: input.type, autocomplete: input.autocomplete ?? "off", spellcheck: "false", autocapitalize: "off", ...(input.inputmode !== undefined ? { inputmode: input.inputmode } : {}) },
-  });
-  el.value = input.value ?? "";
-  return { wrap: h("div", { class: "sheet-field" }, [h("label", { text: label, attrs: { for: id } }), el]), input: el };
+/** A labelled text field. */
+export function field(id: string, label: string, autocomplete: string): { wrap: HTMLElement; input: HTMLInputElement } {
+  const input = h("input", { class: "field", attrs: { id, type: "text", autocomplete, spellcheck: "false", autocapitalize: "off" } });
+  return { wrap: h("div", { class: "sheet-field" }, [h("label", { text: label, attrs: { for: id } }), input]), input };
 }
 
 export function button(text: string, kind: "primary" | "ghost" | "danger" = "ghost"): HTMLButtonElement {
   return h("button", { class: `btn btn-small${kind === "primary" ? " btn-primary" : kind === "danger" ? " btn-danger" : ""}`, text, attrs: { type: "button" } });
-}
-
-export function status(): HTMLElement {
-  return h("p", { class: "sheet-status", attrs: { role: "status", "aria-live": "polite" } });
 }

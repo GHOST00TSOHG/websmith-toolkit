@@ -84,8 +84,7 @@ const repoUrl: unknown = typeof siteConfig === "object" && siteConfig !== null ?
 const NAMESPACES = ["http://www.w3.org/2000/svg", "http://www.w3.org/1999/xlink", "http://www.w3.org/1999/xhtml"];
 const urlAllowed = (url: string): boolean =>
   NAMESPACES.includes(url) || (typeof repoUrl === "string" && repoUrl !== "" && (url === repoUrl || url.startsWith(`${repoUrl}/`)));
-// The CSP is checked on its own: 'self', https: (the owner's own webhook, wherever it lives) and loopback
-// for local testing. No named third-party host may appear in it.
+// The CSP is checked on its own: connections stay on the page's origin, and no host may appear in it.
 const CSP = /<meta http-equiv="Content-Security-Policy" content="([^"]*)"/;
 const BINARY = /\.(png|jpe?g|webp|gif|ico|woff2?)$/i;
 
@@ -99,8 +98,9 @@ for (const path of files) {
   let text = readFileSync(path, "utf8");
   const csp = CSP.exec(text);
   if (csp !== null) {
+    if (!/(^|;\s*)connect-src 'self'(;|$)/.test(csp[1] ?? "")) problems.push(`${name}: CSP connect-src is not 'self' only`);
     const sources = (csp[1] ?? "").split(/[\s;]+/).filter((s) => /[.:]/.test(s) && !s.startsWith("'"));
-    for (const s of sources) if (!["https:", "data:", "blob:", "http://localhost:*", "http://127.0.0.1:*"].includes(s)) problems.push(`${name}: CSP names ${s}`);
+    for (const s of sources) if (!["data:", "blob:"].includes(s)) problems.push(`${name}: CSP names ${s}`);
     text = text.replace(csp[0], "");
   }
   for (const [pattern, what] of SECRETS) {

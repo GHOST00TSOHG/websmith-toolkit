@@ -80,7 +80,7 @@
   "skill-diorama-camera-and-tilt-shift": "Shows how to aim a camera so a scene looks like a tiny model.",
   "skill-building-it-for-the-web": "Shows how to build the paper pop-up world so it runs in a web browser.",
   "skill-building-it-in-blender": "Shows how to build and render the paper pop-up world in the Blender 3D app.",
-  "skill-websmith-page": "Tells your bot how to connect to this page and check your logins safely.",
+  "skill-websmith-page": "Tells your bot how to check your logins safely when you ask.",
   "learn-advanced-vfx-kit": "A learning path with projects for making film-quality smoke, cloth, glow and other effects.",
   "learn-advanced-web-ui-kit": "A learning path with a sample site for building fast, modern websites everyone can use.",
   "learn-animation-skills-kit": "A learning path for making things move well with code, from basic rules to physics.",

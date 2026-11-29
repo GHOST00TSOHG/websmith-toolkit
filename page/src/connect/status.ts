@@ -2,14 +2,14 @@
 // When the toolkit changed since the last visit, the dot sends out a few pulses.
 //
 // The time is the real last sync, kept in this browser: recorded when the page loads and checks the
-// toolkit it carries, and when an agent is connected. (Until R5 it was the toolkit's last commit time,
+// toolkit it carries. (Until R5 it was the toolkit's last commit time,
 // baked into the HTML at build time, so it never moved.) Shown in the visitor's local time and updated
 // whenever a sync happens, here or in another tab.
 import { settings, updateSettings } from "../core/settings.ts";
 
-/** Record a sync now (or at a given time); the settings change repaints the status. */
-export function recordSync(at: Date = new Date()): void {
-  updateSettings({ lastSync: at.toISOString() });
+/** Record a sync now; the settings change repaints the status. */
+function recordSync(): void {
+  updateSettings({ lastSync: new Date().toISOString() });
 }
 
 /** "1:05 PM" today, "Nov 22, 1:05 PM" on another day, in the visitor's locale and time zone. */

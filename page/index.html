@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#040914" />
@@ -69,10 +69,6 @@
           </div>
         </form>
         <div class="hero-actions">
-          <button class="btn btn-primary connect-btn" type="button" id="connect-open" aria-haspopup="dialog">
-            <span class="connect-glyph" aria-hidden="true"></span>
-            Connect your AI agent
-          </button>
           <button class="btn btn-ghost" type="button" id="name-change" hidden>Change name</button>
         </div>
       </section>
@@ -113,7 +109,7 @@
     </div>
 
     <footer class="footer wrap">
-      <p id="privacy-note">Your data stays on this device. This page only talks to the webhook you paste. No analytics, no cookies, no tracking.</p>
+      <p id="privacy-note">Your data stays on this device. No analytics, no cookies, no tracking.</p>
       <p>Dotted orbs: ThinkingOrbs by Jakub Antalik (MIT). Fonts: Space Grotesk and JetBrains Mono (OFL). Page and toolkit: MIT.</p>
     </footer>
   </body>

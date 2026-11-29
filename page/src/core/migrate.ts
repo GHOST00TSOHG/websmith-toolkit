@@ -5,35 +5,17 @@
 // it existed (schema 1), the page kept separate `ws.v1.*` keys. `migrate` folds those into the record once:
 // it never loses a value it understands, ignores broken values, leaves unknown keys alone, and running it
 // again changes nothing.
-import { err, ok, type Result } from "./result.ts";
-
 export const SETTINGS_KEY = "ws.settings";
 export const LEGACY_PREFIX = "ws.v1.";
 export const SCHEMA_VERSION = 2;
 
-declare const brand: unique symbol;
-/** An https URL (or http on this machine, for testing) with no user name or password in it. */
-export type WebhookUrl = string & { readonly [brand]: "WebhookUrl" };
-export type WebhookKey = string & { readonly [brand]: "WebhookKey" };
-
 export type ThemeChoice = "dark" | "light" | "system";
 export const THEME_CHOICES: readonly ThemeChoice[] = ["dark", "light", "system"];
-
-/** AI tools the owner chose to connect. "chatgpt" and "gemini" come from the old agent picker. */
-export type AgentId = "claude" | "codex" | "chatgpt" | "gemini";
-export const AGENT_IDS: readonly AgentId[] = ["claude", "codex", "chatgpt", "gemini"];
-
-export interface Webhook {
-  readonly url: WebhookUrl;
-  readonly key: WebhookKey;
-}
 
 export interface Settings {
   readonly schemaVersion: typeof SCHEMA_VERSION;
   readonly name: string | null;
   readonly theme: ThemeChoice;
-  readonly webhook: Webhook | null;
-  readonly agents: readonly AgentId[];
   /** The first-run sheet was finished or skipped. */
   readonly firstRunDone: boolean;
   /** The page was opened before (the opening plays short). */
@@ -46,8 +28,6 @@ export const DEFAULT_SETTINGS: Settings = {
   schemaVersion: SCHEMA_VERSION,
   name: null,
   theme: "system",
-  webhook: null,
-  agents: [],
   firstRunDone: false,
   seen: false,
   lastSync: null,
@@ -63,36 +43,6 @@ export function cleanName(input: string): string | null {
   // eslint-disable-next-line no-control-regex -- control characters are exactly what is being removed
   const text = input.replace(/[\u0000-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim().slice(0, MAX_NAME).trim();
   return text === "" ? null : text;
-}
-
-const LOOPBACK = new Set(["localhost", "127.0.0.1", "[::1]"]);
-
-export function parseWebhookUrl(input: string): Result<WebhookUrl> {
-  const text = input.trim();
-  if (text === "") return err("Paste your webhook address.");
-  if (text.length > 2048) return err("That address is too long.");
-  let url: URL;
-  try {
-    url = new URL(text);
-  } catch {
-    return err("That is not a web address.");
-  }
-  if (url.username !== "" || url.password !== "") return err("Remove the name and password from the address. The key goes in its own field.");
-  const local = LOOPBACK.has(url.hostname);
-  if (url.protocol !== "https:" && !(url.protocol === "http:" && local)) return err("Use an https:// address (http only works for localhost).");
-  url.hash = "";
-  // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- minted only after the checks above
-  return ok(url.href as WebhookUrl);
-}
-
-export function parseWebhookKey(input: string): Result<WebhookKey> {
-  const text = input.trim();
-  if (text === "") return err("Paste your key.");
-  if (text.length > 512) return err("That key is too long.");
-  // eslint-disable-next-line no-control-regex -- control characters and spaces never belong in a key
-  if (/[\s\u0000-\u001f\u007f]/.test(text)) return err("A key has no spaces or line breaks.");
-  // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- minted only after the checks above
-  return ok(text as WebhookKey);
 }
 
 type Obj = Readonly<Record<string, unknown>>;
@@ -112,32 +62,14 @@ function parseJson(text: string | undefined): unknown {
   }
 }
 
-function parseWebhook(x: unknown): Webhook | null {
-  if (!isObj(x)) return null;
-  const url = typeof x["url"] === "string" ? parseWebhookUrl(x["url"]) : null;
-  const key = typeof x["key"] === "string" ? parseWebhookKey(x["key"]) : null;
-  return url?.ok === true && key?.ok === true ? { url: url.value, key: key.value } : null;
-}
-
-function parseAgents(x: unknown): AgentId[] {
-  if (!Array.isArray(x)) return [];
-  const out: AgentId[] = [];
-  for (const entry of x) {
-    const id = oneOf(entry, AGENT_IDS);
-    if (id !== null && !out.includes(id)) out.push(id);
-  }
-  return out;
-}
-
-/** Reads a stored record field by field. A broken field falls back to its default; others are kept. */
+/** Reads a stored record field by field. A broken field falls back to its default; others are kept. Other fields
+ *  (such as ones saved by removed features) are dropped. */
 export function parseSettings(raw: unknown): Settings | null {
   if (!isObj(raw) || typeof raw["schemaVersion"] !== "number") return null;
   return {
     schemaVersion: SCHEMA_VERSION,
     name: typeof raw["name"] === "string" ? cleanName(raw["name"]) : null,
     theme: oneOf(raw["theme"], THEME_CHOICES) ?? DEFAULT_SETTINGS.theme,
-    webhook: parseWebhook(raw["webhook"]),
-    agents: parseAgents(raw["agents"]),
     firstRunDone: raw["firstRunDone"] === true,
     seen: raw["seen"] === true,
     lastSync: isoDate(raw["lastSync"]),
@@ -147,7 +79,8 @@ export function parseSettings(raw: unknown): Settings | null {
 
 // ---- the legacy ws.v1.* keys (schema 1)
 
-/** Every legacy key this migration understands. Other ws.v1.* keys are left untouched. */
+/** Every legacy key this migration removes. The last four belonged to removed features: their values are
+ *  never read, only deleted. Other ws.v1.* keys are left untouched. */
 export const LEGACY_KEYS = ["profile", "name", "theme", "seen", "lastSync", "toolkitSha", "agent", "webhook", "key", "webhookKey"].map(
   (k) => LEGACY_PREFIX + k,
 );
@@ -176,20 +109,6 @@ export function fromLegacy(snap: Snapshot): { readonly found: boolean; readonly 
 
   const sha = shortText(get("toolkitSha"), 64);
   if (sha !== null) values.toolkitSha = sha;
-
-  const agent = oneOf(get("agent"), AGENT_IDS);
-  if (agent !== null) values.agents = [agent];
-
-  // The webhook was planned as JSON { url, key }; also accept a plain URL with the key in its own key.
-  const hookRaw = get("webhook");
-  const hookJson = parseJson(hookRaw);
-  const looseKey = get("key") ?? get("webhookKey");
-  const webhook =
-    parseWebhook(hookJson) ??
-    (hookRaw !== undefined && looseKey !== undefined
-      ? parseWebhook({ url: typeof hookJson === "string" ? hookJson : hookRaw, key: looseKey })
-      : null);
-  if (webhook !== null) values.webhook = webhook;
 
   return { found, values };
 }
@@ -228,8 +147,6 @@ export function migrate(snap: Snapshot): MigrationPlan {
     const filled: Settings = {
       ...stored,
       name: stored.name ?? v.name ?? null,
-      webhook: stored.webhook ?? v.webhook ?? null,
-      agents: stored.agents.length > 0 ? stored.agents : (v.agents ?? []),
       seen: stored.seen || (v.seen ?? false),
       lastSync: stored.lastSync ?? v.lastSync ?? null,
       toolkitSha: stored.toolkitSha ?? v.toolkitSha ?? null,

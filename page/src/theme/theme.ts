@@ -48,12 +48,6 @@ export function resolveTheme(choice: ThemeChoice): Theme {
   }
 }
 
-/** Remembers a choice from the first-run sheet (dark, light or system) and cross-fades to it. */
-export function setThemeChoice(choice: ThemeChoice): void {
-  updateSettings({ theme: choice });
-  show(resolveTheme(choice));
-}
-
 /** Applies a theme, remembers it, and tells listeners. `from` is where the reveal starts (the toggle). */
 export function setTheme(next: Theme, from?: { x: number; y: number }): void {
   if (next === currentTheme()) return;

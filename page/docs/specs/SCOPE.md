@@ -2,11 +2,20 @@
 
 Every item below is locked. Do not drop, merge or reinterpret an item without the owner's OK. Questions go in PLAN.md "Open questions".
 
+## Owner decisions (2026-11-29): template made simpler
+
+These win over anything below.
+
+- E1. First-visit setup asks one optional question: the name. No theme question; the header light/dark switch is how the theme changes.
+- E2. No webhook: no "Connect your bot" settings, no `#setup=` link, no network call to any other origin. Retires items 11, 12, 18 to 27, 29, 30 and decisions D4, D5 and D14, and the webhook line in "What it is".
+- E3. No "Connect your AI agent" button or picker. Retires items 13 to 17. "Find my login" is now only a message the owner sends their own Websmith in chat.
+- The "Connected" pill (toolkit sync status), hero, orb, cloth, header and list stay.
+
 ## What it is
 
 - A public showcase page for the open-source `websmith-toolkit` repository (skills, animations, motion kit, installers).
 - Hosted as a static site on GitHub Pages. No server of our own.
-- Anyone who runs their own Websmith builder bot can use it: they paste their own Websmith webhook URL and key. The key stays in their browser.
+- Every owner opens the same page. It connects to nothing; settings stay in their browser (see the Nov 29 2026 decisions below).
 - Original, futuristic design. No borrowed brand look, logos or names from any other product.
 - First version: about one day of work, split into rounds R2 to R4.
 
