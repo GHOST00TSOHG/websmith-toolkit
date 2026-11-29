@@ -65,9 +65,25 @@ Scripts are idempotent. They check for an existing install before downloading, a
 
 Parakeet — NVIDIA's open-source speech-to-text model for on-device dictation.
 
-## 3D characters
+## 3D
 
 MPFB2 — free, open-source human character generator for Blender (4.2+).
+
+MCP for Blender — lets an AI agent build and edit 3D scenes in Blender.
+
+## Images and video
+
+rembg — open-source background remover for images.
+
+Real-ESRGAN — open-source AI upscaler for image and video restoration.
+
+ComfyUI — node-based app for generating AI images, video, 3D, and audio.
+
+HyperFrames — HeyGen's open-source AI video editor for creating, editing, or remaking videos.
+
+## Design
+
+Hallmark — a design skill that refuses to look AI-generated.
 
 ## Licences
 
