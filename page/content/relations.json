@@ -187,5 +187,9 @@
   ],
   "skill-building-it-for-the-web": [
     "skill-building-it-in-blender"
+  ],
+  "skill-free-realistic-characters": [
+    "skill-blender-python-scripting",
+    "skill-webgpu-and-3d-web"
   ]
 }

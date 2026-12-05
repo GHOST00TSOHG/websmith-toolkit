@@ -24,6 +24,7 @@ This repository may start private. Raw fetch URLs work for anyone only after it 
   - `swiftui-home-widgets`
   - `thinking-orbs` — dotted AI thinking and loading indicators (web or SwiftUI)
   - `web-motion-libraries` — Three.js WebGPU/TSL status, GSAP ScrollTrigger, and the React cleanup hook
+  - `free-realistic-characters` — a free Blender-to-phone stack for realistic original characters
   - 37 more skills from the five kits, listed by kit in `kits/README.md`
 - `LICENSE` — MIT, for the files in this repository
 
@@ -67,6 +68,8 @@ Parakeet — NVIDIA's open-source speech-to-text model for on-device dictation.
 
 ## 3D
 
+A general guide to a free realistic original-character stack (MPFB, MakeHuman CC0 packs, Expy-Kit, gltf-transform and meshoptimizer) is in [`skills/free-realistic-characters`](skills/free-realistic-characters/SKILL.md).
+
 MPFB2 — free, open-source human character generator for Blender (4.2+).
 
 MCP for Blender — lets an AI agent build and edit 3D scenes in Blender.
@@ -100,5 +103,10 @@ Files in this repository are MIT (see `LICENSE`), except where a bundled third-p
 - **Lottie icons** — useAnimations (MIT) and Google Noto animated emoji (CC BY 4.0). Credit Noto as "Emoji animations: Animated Noto Emoji by Google, CC BY 4.0".
 - **Remotion and other npm packages** — their own licences, installed from the lockfile when you run `npm ci`.
 - **ThinkingOrbs** — MIT. The canvas/React engine and designs are Copyright 2026 Jakub Antalik (`thinking-orbs` 0.3.2). The SwiftUI port is Copyright 2026 Haplo LLC and Jakub Antalik. See `animations/thinking-orbs/NOTICE` and the LICENSE files in that folder.
+- **MPFB** (not bundled here) — GNU GPL v3 or later for the add-on source; bundled assets are CC0 1.0; generated characters are yours. Sources: [LICENSE.md](https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.md), [Blender Extensions](https://extensions.blender.org/add-ons/mpfb/).
+- **MakeHuman Community asset packs** (not bundled here) — many packs, including Skins 01/02, the Hair editor, system eye materials 01, and the realistic cheek/nose/ears/hands/arms targets, are CC0 1.0. Some packs, including System eye materials 03, are CC BY and need credit. Check each pack. Sources: [licence](https://static.makehumancommunity.org/about/license.html), [asset packs](https://static.makehumancommunity.org/assets/assetpacks/).
+- **Expy-Kit** (not bundled here) — GNU GPL v3, from the license block in [`__init__.py`](https://github.com/pKrime/Expy-Kit/blob/main/__init__.py) (the repository has no separate LICENSE file).
+- **glTF Transform** (not bundled here) — MIT. Source: [LICENSE.md](https://github.com/donmccurdy/glTF-Transform/blob/main/LICENSE.md).
+- **meshoptimizer** (not bundled here) — MIT. Source: [LICENSE.md](https://github.com/zeux/meshoptimizer/blob/master/LICENSE.md).
 
 The installers download official upstream binaries. They do not vendor those binaries in this repository.
