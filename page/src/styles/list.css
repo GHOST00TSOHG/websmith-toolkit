@@ -228,16 +228,28 @@ html:not(.js) .toolbar {
 .row-kind {
   font-size: 12px;
 }
+/* Desktop rows stay one line so the list stays compact. The phone layout below lets the description wrap. */
+.row-name,
+.row-desc,
+.row-kind {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
 /* Selection: the row under the pointer, with keyboard focus, or open gets one flat fill. Nothing moves. */
 @media (hover: hover) {
-  .row-line:hover {
+  .row-line:hover,
+  .row.alt > .row-line:hover {
     background: color-mix(in srgb, var(--neon-fill) 22%, transparent);
   }
 }
 .row-line:has(.row-open[aria-expanded="true"]),
 .row-line:has(.row-open:focus-visible),
-.row-line:active {
+.row-line:active,
+.row.alt > .row-line:has(.row-open[aria-expanded="true"]),
+.row.alt > .row-line:has(.row-open:focus-visible),
+.row.alt > .row-line:active {
   color: var(--on-neon);
   background: var(--neon-fill);
 }
@@ -336,6 +348,9 @@ html:not(.js) .toolbar {
     padding-left: 24px;
     font-size: 13px;
     line-height: 18px;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
   }
   .row-kind {
     grid-area: kind;

@@ -5,6 +5,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
+import { parseManifest } from "../src/core/manifest.ts";
 
 const DIST = "dist";
 const KB = 1024;
@@ -82,8 +83,18 @@ const SECRETS: readonly [RegExp, string][] = [
 const siteConfig: unknown = JSON.parse(readFileSync("content/site.config.json", "utf8"));
 const repoUrl: unknown = typeof siteConfig === "object" && siteConfig !== null ? Reflect.get(siteConfig, "toolkitRepoUrl") : null;
 const NAMESPACES = ["http://www.w3.org/2000/svg", "http://www.w3.org/1999/xlink", "http://www.w3.org/1999/xhtml"];
+const toolUrls = new Set<string>();
+{
+  const parsed = parseManifest(JSON.parse(readFileSync("src/generated/toolkit.manifest.json", "utf8")));
+  if (!parsed.ok) throw new Error(`manifest: ${parsed.error}`);
+  for (const item of parsed.value.items) {
+    if (item.kind !== "tool") continue;
+    toolUrls.add(item.url);
+    if (item.repo !== null) toolUrls.add(item.repo);
+  }
+}
 const urlAllowed = (url: string): boolean =>
-  NAMESPACES.includes(url) || (typeof repoUrl === "string" && repoUrl !== "" && (url === repoUrl || url.startsWith(`${repoUrl}/`)));
+  NAMESPACES.includes(url) || toolUrls.has(url) || (typeof repoUrl === "string" && repoUrl !== "" && (url === repoUrl || url.startsWith(`${repoUrl}/`)));
 // The CSP is checked on its own: connections stay on the page's origin, and no host may appear in it.
 const CSP = /<meta http-equiv="Content-Security-Policy" content="([^"]*)"/;
 const BINARY = /\.(png|jpe?g|webp|gif|ico|woff2?)$/i;

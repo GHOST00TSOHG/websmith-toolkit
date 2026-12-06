@@ -17,7 +17,7 @@ const OUT = "src/generated/toolkit.manifest.json";
 const LEDGER = "content/seen.json";
 const MAX_LINE = 100;
 const MAX_WORDS = 15;
-const TOOLKIT_PATHS = ["skills", "kits", "animations", "install", "motion", "README.md"];
+const TOOLKIT_PATHS = ["skills", "kits", "animations", "install", "motion", "tools", "README.md"];
 const checkOnly = process.argv.includes("--check");
 
 function git(...args: string[]): string {
@@ -120,7 +120,7 @@ for (const dir of readdirSync(join(ROOT, "skills")).sort()) {
   const snippet = fence?.[1]?.trim().slice(0, 600) ?? null;
   const id = `skill-${dir}`;
   drafts.push({
-    id, kind: "skill", title: heading?.[1] ?? dir, sourcePath: path, hash: hash(text), fileBacked: true, group: kitOf.get(id) ?? "core",
+    id, kind: "skill", title: skillTitle(dir, heading?.[1]), sourcePath: path, hash: hash(text), fileBacked: true, group: kitOf.get(id) ?? "core",
     extra: { sections, snippet },
   });
 }
@@ -224,6 +224,65 @@ for (const k of KIT) {
 }
 function humanizeInstaller(base: string): string {
   return base === "colmap-brush" ? "COLMAP and Brush" : base === "beanfx" ? "beanfx plugin" : base === "rust" ? "Rust (rustup)" : base;
+}
+
+function titleFromDir(dir: string): string {
+  return dir.split("-").filter((w) => w.length > 0).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+}
+
+/** Use the skill heading, unless it is only the folder name in kebab-case. */
+function skillTitle(dir: string, heading: string | undefined): string {
+  return heading !== undefined && heading.toLowerCase() !== dir ? heading : titleFromDir(dir);
+}
+
+const TOOL_LICENCES = ["MIT", "Apache-2.0"] as const;
+
+// Tools: one markdown file per tool in tools/, with url and credit in the front matter.
+if (existsSync(join(ROOT, "tools"))) {
+  for (const file of readdirSync(join(ROOT, "tools")).sort()) {
+    if (!file.endsWith(".md")) continue;
+    const path = `tools/${file}`;
+    const text = read(path);
+    const parsed = parseToolFile(text, file);
+    const base = file.replace(/\.md$/, "");
+    const id = `tool-${base}`;
+    drafts.push({
+      id, kind: "tool", title: parsed.title, sourcePath: path, hash: hash(text), fileBacked: true, group: "core",
+      extra: { url: parsed.url, credit: parsed.credit, licence: parsed.licence, repo: parsed.repo },
+    });
+  }
+}
+
+function parseToolFile(text: string, file: string): { title: string; url: string; credit: string; licence: string | null; repo: string | null } {
+  const m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text);
+  if (m === null) return fail(`${file} needs url and credit front matter`);
+  const fields: Record<string, string> = {};
+  for (const line of (m[1] ?? "").split("\n")) {
+    if (line.trim() === "") continue;
+    const kv = /^([a-z]+):\s+(\S.*)$/.exec(line);
+    if (kv === null) return fail(`${file}: bad front matter line`);
+    fields[kv[1] ?? ""] = (kv[2] ?? "").trim();
+  }
+  const url = fields["url"] ?? fail(`${file} is missing url`);
+  const credit = fields["credit"] ?? fail(`${file} is missing credit`);
+  if (!isToolUrl(url)) return fail(`${file} url must be a plain https URL`);
+  const repo = fields["repo"] ?? null;
+  if (repo !== null && !isToolUrl(repo)) return fail(`${file} repo must be a plain https URL`);
+  const licence = fields["licence"] ?? null;
+  if (licence !== null && !TOOL_LICENCES.some((l) => l === licence)) return fail(`${file} has an unknown licence: ${licence}`);
+  const heading = /^# (.+)$/m.exec(m[2] ?? "");
+  const title = heading?.[1] ?? titleFromDir(file.replace(/\.md$/, ""));
+  return { title, url, credit, licence, repo };
+}
+
+function isToolUrl(value: string): boolean {
+  try {
+    const u = new URL(value);
+    if (u.protocol !== "https:" || u.username !== "" || u.password !== "" || !u.hostname.includes(".")) return false;
+    return value === u.href || `${value}/` === u.href || value === u.origin;
+  } catch {
+    return false;
+  }
 }
 
 // ---- checks on the hand-written files
