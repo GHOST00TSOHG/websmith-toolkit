@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // Compare the gzip and brotli totals of every shipped .js file in two dist
 // folders (the PR vs the pull-request base). Fails if either total grows by
-// more than the limit (default 3%). No extra packages: Node's zlib only.
+// more than the configured percent, or if the PR exceeds the absolute gzip or
+// brotli cap. Limits live in page/js-budget.json. No extra packages: Node's zlib only.
 import { brotliCompressSync, constants, gzipSync } from "node:zlib";
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { dirname, join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const args = process.argv.slice(2);
 function flag(name, fallback = "") {
@@ -13,13 +15,39 @@ function flag(name, fallback = "") {
 }
 const baseDir = flag("--base");
 const headDir = flag("--head");
-const limit = Number(flag("--limit", "3"));
 const outPath = flag("--json", "");
+const configFlag = flag("--config", "");
 
-if (baseDir === "" || headDir === "" || !Number.isFinite(limit) || limit < 0) {
-  console.error("usage: node scripts/check-js-size.mjs --base <dist> --head <dist> [--limit 3] [--json out.json]");
+if (baseDir === "" || headDir === "") {
+  console.error("usage: node scripts/check-js-size.mjs --base <dist> --head <dist> [--config page/js-budget.json] [--json out.json]");
   process.exit(2);
 }
+
+function loadBudget() {
+  const here = dirname(fileURLToPath(import.meta.url));
+  const candidates = configFlag !== "" ? [configFlag] : [join(here, "js-budget.json"), join(here, "../js-budget.json")];
+  for (const path of candidates) {
+    let text;
+    try {
+      text = readFileSync(path, "utf8");
+    } catch {
+      continue;
+    }
+    const raw = JSON.parse(text);
+    const growthPercent = raw?.growthPercent;
+    const gzipBytes = raw?.gzipBytes;
+    const brotliBytes = raw?.brotliBytes;
+    if (![growthPercent, gzipBytes, brotliBytes].every((n) => typeof n === "number" && Number.isFinite(n) && n >= 0)) {
+      console.error(`js-budget: ${path} must set growthPercent, gzipBytes and brotliBytes to non-negative numbers`);
+      process.exit(2);
+    }
+    return { path, growthPercent, gzipBytes, brotliBytes };
+  }
+  console.error(`js-budget: no config found (tried ${candidates.join(", ")})`);
+  process.exit(2);
+}
+
+const budget = loadBudget();
 
 function listJs(root) {
   const files = [];
@@ -65,10 +93,12 @@ const gzipPct = pct(base.gzip, head.gzip);
 const brotliPct = pct(base.brotli, head.brotli);
 const gzipDelta = head.gzip - base.gzip;
 const brotliDelta = head.brotli - base.brotli;
-const over = gzipPct > limit || brotliPct > limit;
+const overGrowth = gzipPct > budget.growthPercent || brotliPct > budget.growthPercent;
+const overAbsolute = head.gzip > budget.gzipBytes || head.brotli > budget.brotliBytes;
+const over = overGrowth || overAbsolute;
 
 const report = {
-  limit,
+  budget,
   base: { gzip: base.gzip, brotli: base.brotli, files: base.files.length },
   head: { gzip: head.gzip, brotli: head.brotli, files: head.files.length },
   change: {
@@ -78,21 +108,26 @@ const report = {
     brotliPercent: brotliPct,
   },
   overBudget: over,
+  overGrowth,
+  overAbsolute,
 };
 
 const lines = [
   "JS size budget (shipped .js)",
   `  gzip:   main ${fmt(base.gzip)}  PR ${fmt(head.gzip)}  ${gzipPct === Infinity ? "n/a" : `${gzipPct >= 0 ? "+" : ""}${gzipPct.toFixed(2)}%`}`,
   `  brotli: main ${fmt(base.brotli)}  PR ${fmt(head.brotli)}  ${brotliPct === Infinity ? "n/a" : `${brotliPct >= 0 ? "+" : ""}${brotliPct.toFixed(2)}%`}`,
-  `  limit:  ${limit}%`,
+  `  growth limit:    ${budget.growthPercent}%`,
+  `  absolute limit:  gzip ${fmt(budget.gzipBytes)} / brotli ${fmt(budget.brotliBytes)}  (${budget.path})`,
 ];
 console.log(lines.join("\n"));
 if (outPath !== "") writeFileSync(outPath, `${JSON.stringify(report, null, 2)}\n`);
 
 if (over) {
-  const which = [gzipPct > limit ? `gzip ${gzipPct.toFixed(2)}%` : null, brotliPct > limit ? `brotli ${brotliPct.toFixed(2)}%` : null]
-    .filter(Boolean)
-    .join(" and ");
-  console.error(`JS size budget failed: ${which} over the ${limit}% limit.`);
+  const reasons = [];
+  if (gzipPct > budget.growthPercent) reasons.push(`gzip ${gzipPct.toFixed(2)}% over the ${budget.growthPercent}% growth limit`);
+  if (brotliPct > budget.growthPercent) reasons.push(`brotli ${brotliPct.toFixed(2)}% over the ${budget.growthPercent}% growth limit`);
+  if (head.gzip > budget.gzipBytes) reasons.push(`gzip ${fmt(head.gzip)} over the ${fmt(budget.gzipBytes)} absolute limit`);
+  if (head.brotli > budget.brotliBytes) reasons.push(`brotli ${fmt(head.brotli)} over the ${fmt(budget.brotliBytes)} absolute limit`);
+  console.error(`JS size budget failed: ${reasons.join("; ")}.`);
   process.exit(1);
 }

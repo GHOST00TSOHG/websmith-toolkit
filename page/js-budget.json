@@ -1,0 +1,5 @@
+{
+  "growthPercent": 3,
+  "gzipBytes": 40000,
+  "brotliBytes": 36000
+}
