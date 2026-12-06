@@ -10,7 +10,8 @@ test("the opening sweeps, reveals the page and frees its canvas @subpath", async
   await expect(page.locator("canvas.opening-canvas")).toHaveCount(1);
   // While it runs it is the only canvas: the orb and the cloth wait their turn.
   expect(await page.locator("canvas").count()).toBe(1);
-  await expect(page.locator("html")).toHaveAttribute("data-stage", "live", { timeout: 6000 });
+  // dt is capped at 1/30 s, so a slow rAF stretches wall-clock past the nominal length.
+  await expect(page.locator("html")).toHaveAttribute("data-stage", "live", { timeout: 15_000 });
   await expect(page.locator("canvas.opening-canvas")).toHaveCount(0);
   await expect(page.locator("html")).not.toHaveClass(/opening/);
   await expect(page.locator(".opening-veil")).toBeHidden();
@@ -43,7 +44,7 @@ test("Wake plays the opening again", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-stage", "down");
   await page.getByRole("button", { name: "Wake" }).click();
   await expect(page.locator("canvas.opening-canvas")).toHaveCount(1);
-  await expect(page.locator("html")).toHaveAttribute("data-stage", "live", { timeout: 5000 });
+  await expect(page.locator("html")).toHaveAttribute("data-stage", "live", { timeout: 15_000 });
   await expect(page.locator("canvas.opening-canvas")).toHaveCount(0);
 });
 

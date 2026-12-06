@@ -1,0 +1,32 @@
+# Chromium Playwright on every pull request, so a failing list or cloth test
+# is caught before merge. The Pages deploy workflow still runs only on main.
+name: Playwright
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: page
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # the list's dates come from git history; a shallow clone fails the build on purpose
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: page/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npm run check:dist
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=chromium --project=chromium-subpath
