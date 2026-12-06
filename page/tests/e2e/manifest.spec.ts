@@ -37,6 +37,8 @@ test("the manifest has one item for each thing in the toolkit", () => {
   expect(count("installer")).toBe(readdirSync(`${ROOT}/install`).length);
   const toolFiles = existsSync(`${ROOT}/tools`) ? readdirSync(`${ROOT}/tools`).filter((f) => f.endsWith(".md")) : [];
   expect(count("tool")).toBe(toolFiles.length);
+  const practiceFiles = existsSync(`${ROOT}/practices`) ? readdirSync(`${ROOT}/practices`).filter((f) => f.endsWith(".md")) : [];
+  expect(count("practice")).toBe(practiceFiles.length);
   expect(manifest.items.filter((i) => i.kind === "motion" && i.motion.part === "move")).toHaveLength(11);
   expect(manifest.items.filter((i) => i.kind === "motion" && i.motion.part === "transition")).toHaveLength(11);
 });

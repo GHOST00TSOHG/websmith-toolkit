@@ -1,0 +1,42 @@
+# On every pull request, build the PR and its base and fail if the shipped
+# JavaScript (gzip or brotli totals of every .js in page/dist) grows by more
+# than 3%. Uses a small Node script and no extra packages.
+name: JS size budget
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  js-size:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: page/package-lock.json
+      - name: Keep the size script from the pull request
+        run: cp page/scripts/check-js-size.mjs "$RUNNER_TEMP/check-js-size.mjs"
+      - name: Build the pull request
+        working-directory: page
+        run: |
+          npm ci
+          npm run build
+          mkdir -p "$RUNNER_TEMP/pr-dist"
+          cp -a dist/. "$RUNNER_TEMP/pr-dist/"
+      - name: Build the base branch
+        run: |
+          git checkout --detach --force "${{ github.event.pull_request.base.sha }}"
+          cd page
+          npm ci
+          npm run build
+          mkdir -p "$RUNNER_TEMP/base-dist"
+          cp -a dist/. "$RUNNER_TEMP/base-dist/"
+      - name: Compare shipped JS size
+        run: node "$RUNNER_TEMP/check-js-size.mjs" --base "$RUNNER_TEMP/base-dist" --head "$RUNNER_TEMP/pr-dist" --limit 3 --json "$RUNNER_TEMP/js-size.json"

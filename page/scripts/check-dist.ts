@@ -88,9 +88,12 @@ const toolUrls = new Set<string>();
   const parsed = parseManifest(JSON.parse(readFileSync("src/generated/toolkit.manifest.json", "utf8")));
   if (!parsed.ok) throw new Error(`manifest: ${parsed.error}`);
   for (const item of parsed.value.items) {
-    if (item.kind !== "tool") continue;
-    toolUrls.add(item.url);
-    if (item.repo !== null) toolUrls.add(item.repo);
+    if (item.kind === "tool") {
+      toolUrls.add(item.url);
+      if (item.repo !== null) toolUrls.add(item.repo);
+    } else if (item.kind === "practice") {
+      toolUrls.add(item.url);
+    }
   }
 }
 const urlAllowed = (url: string): boolean =>

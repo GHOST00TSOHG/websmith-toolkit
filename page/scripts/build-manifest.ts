@@ -252,6 +252,22 @@ if (existsSync(join(ROOT, "tools"))) {
   }
 }
 
+// Practices: one markdown file per practice in practices/, with url and credit in the front matter.
+if (existsSync(join(ROOT, "practices"))) {
+  for (const file of readdirSync(join(ROOT, "practices")).sort()) {
+    if (!file.endsWith(".md")) continue;
+    const path = `practices/${file}`;
+    const text = read(path);
+    const parsed = parsePracticeFile(text, file);
+    const base = file.replace(/\.md$/, "");
+    const id = `practice-${base}`;
+    drafts.push({
+      id, kind: "practice", title: parsed.title, sourcePath: path, hash: hash(text), fileBacked: true, group: "core",
+      extra: { url: parsed.url, credit: parsed.credit },
+    });
+  }
+}
+
 function parseToolFile(text: string, file: string): { title: string; url: string; credit: string; licence: ToolLicence | null; repo: string | null } {
   const m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text);
   if (m === null) return fail(`${file} needs url and credit front matter`);
@@ -273,6 +289,24 @@ function parseToolFile(text: string, file: string): { title: string; url: string
   const heading = /^# (.+)$/m.exec(m[2] ?? "");
   const title = heading?.[1] ?? titleFromDir(file.replace(/\.md$/, ""));
   return { title, url, credit, licence, repo };
+}
+
+function parsePracticeFile(text: string, file: string): { title: string; url: string; credit: string } {
+  const m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text);
+  if (m === null) return fail(`${file} needs url and credit front matter`);
+  const fields: Record<string, string> = {};
+  for (const line of (m[1] ?? "").split("\n")) {
+    if (line.trim() === "") continue;
+    const kv = /^([a-z]+):\s+(\S.*)$/.exec(line);
+    if (kv === null) return fail(`${file}: bad front matter line`);
+    fields[kv[1] ?? ""] = (kv[2] ?? "").trim();
+  }
+  const url = fields["url"] ?? fail(`${file} is missing url`);
+  const credit = fields["credit"] ?? fail(`${file} is missing credit`);
+  if (!isHttpsUrl(url)) return fail(`${file} url must be a plain https URL`);
+  const heading = /^# (.+)$/m.exec(m[2] ?? "");
+  const title = heading?.[1] ?? titleFromDir(file.replace(/\.md$/, ""));
+  return { title, url, credit };
 }
 
 // ---- checks on the hand-written files

@@ -53,6 +53,7 @@ Short on purpose. When this and `docs/specs/SCOPE.md` disagree, SCOPE wins.
 - CSS behaviour the list relies on (alternate-row hover and open fill, one-line ellipsis on desktop, wrap on a phone) must have a Playwright assertion.
 - Link labels match their targets: a product site is labelled "Website"; a path in this repository is labelled "Source".
 - One definition per concept: the licence list and the HTTPS URL validator live in `src/core/manifest.ts`. Licence on a tool card is `"MIT" | "Apache-2.0" | null`. Tests read tool-card text from the generated manifest, not a second table.
-- Tool-card URLs skip the third-party-host gate in `scripts/check-dist.ts` by design. A human must review each new `tools/*.md` URL before it ships.
+- Tool and practice card URLs skip the third-party-host gate in `scripts/check-dist.ts` by design. A human must review each new `tools/*.md` or `practices/*.md` URL before it ships.
 - Vendored third-party folders keep a LICENSE identical to the shared upstream copy and a NOTICE that names the pinned commit. `check-licenses.ts` enforces this. Do not patch upstream files; record known gaps in that folder's NOTICE. If a scanner hits a fake secret in vendored test fixtures, allowlist the path (see `.gitleaks.toml`) rather than editing the file.
 - Vendoring is its own commit, separate from page or CSS changes, so the upstream copy can be reviewed alone.
+- A mobile JS size budget runs on every pull request (`.github/workflows/js-size-budget.yml`). It builds the PR and the base branch and fails if the gzip or brotli total of every shipped `.js` file in `page/dist` grows by more than 3%. The check is `page/scripts/check-js-size.mjs` (Node's zlib only; no extra packages).

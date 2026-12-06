@@ -60,10 +60,11 @@ export type Item = ItemBase &
     | { readonly kind: "installer"; readonly script: string; readonly writesTo: string; readonly platform: "macos-arm64" | "any" }
     | { readonly kind: "kit"; readonly skills: readonly ItemId[] }
     | { readonly kind: "tool"; readonly url: string; readonly credit: string; readonly licence: ToolLicence | null; readonly repo: string | null }
+    | { readonly kind: "practice"; readonly url: string; readonly credit: string }
   );
 
 export type ItemKind = Item["kind"];
-export const ITEM_KINDS: readonly ItemKind[] = ["skill", "kit", "animation", "motion", "installer", "tool"];
+export const ITEM_KINDS: readonly ItemKind[] = ["skill", "kit", "animation", "motion", "installer", "tool", "practice"];
 
 export interface ToolkitManifest {
   readonly schema: 1;
@@ -269,6 +270,14 @@ function parseItem(x: unknown): Result<Item> {
       const repo = optionalHttps(x, "repo");
       if (!repo.ok) return repo;
       return ok({ ...base, kind, url: url.value, credit: credit.value, licence: licence.value, repo: repo.value });
+    }
+    case "practice": {
+      const url = str(x, "url");
+      const credit = str(x, "credit");
+      if (!url.ok) return url;
+      if (!credit.ok) return credit;
+      if (!isHttpsUrl(url.value)) return err("url: must be an https URL");
+      return ok({ ...base, kind, url: url.value, credit: credit.value });
     }
     default: {
       const _exhaustive: never = kind;

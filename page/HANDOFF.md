@@ -8,7 +8,8 @@ PR #1 review fixes on `add-ibelick-skills` (new commits only; history was not re
 
 - Future vendoring goes in its own commit. The original Ibelick import (`cb3bb43`) mixed vendoring with the new `tool` kind and CSS changes, so the pure-vendor diff cannot be reviewed alone. That will not be rewritten.
 - `seen.json`: `skill-websmith-page` `updatedAt` on main (`2026-11-29T08:09:11-05:00`) was behind git (`SKILL.md` last changed in `1c7c3a7` at `2026-11-29T08:27:03-05:00`, same content hash already in the ledger). The ledger writer always takes git dates for file-backed items, so reverting the date would come back on the next `npm run build`. `skill-free-realistic-characters` was missing from the ledger on main after `054afb3` added the skill; the entry uses that commit's date and is not Ibelick work.
-- Tool-card URLs skip the third-party-host gate in `scripts/check-dist.ts` by design. A human must review each new `tools/*.md` URL before it ships.
+- Tool and practice card URLs skip the third-party-host gate in `scripts/check-dist.ts` by design. A human must review each new `tools/*.md` or `practices/*.md` URL before it ships.
+- A mobile JS size budget (3% over the pull-request base, gzip and brotli totals of shipped `.js`) runs on every pull request via `.github/workflows/js-size-budget.yml`.
 
 ## R7 follow-up: no login block in Settings (Nov 29 2026)
 The owner asked for the block to be removed as not useful.

@@ -14,6 +14,7 @@ This repository may start private. Raw fetch URLs work for anyone only after it 
 - `page/` — the Websmith page: this toolkit as one browsable list, built for GitHub Pages (see `page/README.md`)
 - `kits/` — five learning kits (VFX, web UI, animation, bots, paper pop-up world) with reference code and roadmaps; see `kits/README.md`
 - `tools/` — third-party tools to use alongside the toolkit (not bundled)
+- `practices/` — short practice cards (a tip and a link, not bundled code)
 - `licenses/ibelick-skills/` — MIT licence and credit for the Ibelick UI skills
 - `skills/` — portable builder skills (markdown):
   - `admin-backoffice` — roles, tables, and an append-only audit log for admin software
@@ -118,5 +119,6 @@ Files in this repository are MIT (see `LICENSE`), except where a bundled third-p
 - **prompt-kit** (not bundled here) — MIT. Copyright 2025 Julien Thibeaut (Ibelick). Site: [prompt-kit.com](https://prompt-kit.com).
 - **Motion-Primitives** (not bundled here) — MIT. Copyright 2024 Ibelick. This card is the free kit, not the paid Pro version. Site: [motion-primitives.com](https://motion-primitives.com).
 - **Zola** (not bundled here) — Apache License 2.0. By Ibelick. Site: [zola.chat](https://zola.chat).
+- **JS size budget in CI** (not bundled here) — a practice credited to a tip from [Sharkey2point0](https://x.com/Sharkey2point0/status/2128935046706864416): put a mobile JS budget check on every pull request, with a 3% limit. See `practices/js-size-budget-in-ci.md`.
 
 The installers download official upstream binaries. They do not vendor those binaries in this repository.

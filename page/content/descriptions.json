@@ -106,5 +106,6 @@
   "tool-ui-skills": "A registry of design-engineering skills with a CLI, an MCP, playbooks and DESIGN.md files.",
   "tool-prompt-kit": "React, shadcn and Tailwind components for building AI chat interfaces.",
   "tool-motion-primitives": "A free kit of animated React and Tailwind UI components, not the paid Pro set.",
-  "tool-zola": "An open-source, self-hostable chat app that works with many AI models."
+  "tool-zola": "An open-source, self-hostable chat app that works with many AI models.",
+  "practice-js-size-budget-in-ci": "Fails a pull request when shipped mobile JavaScript grows more than 3%."
 }

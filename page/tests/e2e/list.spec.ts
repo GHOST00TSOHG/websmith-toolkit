@@ -16,7 +16,7 @@ test("every toolkit item is one list row with a name, a short description and a 
   await page.goto("./");
   await expect(page.locator("li.row")).toHaveCount(manifest.items.length);
   await expect(page.locator("article, .card")).toHaveCount(0);
-  for (const kind of ["skill", "kit", "animation", "motion", "installer", "tool"]) {
+  for (const kind of ["skill", "kit", "animation", "motion", "installer", "tool", "practice"]) {
     await expect(page.locator(`li.row[data-kind="${kind}"]`)).toHaveCount(kindCount(kind));
   }
   const descs = await page.locator(".row-desc").allTextContents();
@@ -123,6 +123,21 @@ test("tool cards link to their website, and show licence and credit", async ({ p
   }
 });
 
+const practices = manifest.items.filter((item) => item.kind === "practice");
+
+test("practice cards link to their source and show credit", async ({ page }) => {
+  await page.goto("./");
+  expect(practices.length).toBeGreaterThan(0);
+  for (const practice of practices) {
+    const row = page.locator(`#item-${practice.id}`);
+    await expect(row.locator(".row-desc")).toHaveText(practice.oneLiner);
+    expect(await row.locator(".row-source").getAttribute("href")).toBe(practice.url);
+    await row.locator("button.row-open").click();
+    await expect(row.locator(".row-more")).toContainText(practice.credit);
+    await row.locator("button.row-open").click();
+  }
+});
+
 test("link labels match their targets", async ({ page }) => {
   await page.goto("./");
   for (const item of manifest.items) {
@@ -130,7 +145,7 @@ test("link labels match their targets", async ({ page }) => {
     if ((await link.count()) === 0) continue;
     const href = await link.getAttribute("href");
     const label = await link.evaluate((el) => (el.childNodes[0]?.textContent ?? "").trim());
-    if (item.kind === "tool") {
+    if (item.kind === "tool" || item.kind === "practice") {
       expect(label, item.id).toBe("Website");
       expect(href, item.id).toBe(item.url);
     } else {

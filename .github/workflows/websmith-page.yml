@@ -18,6 +18,7 @@ on:
       - "install/**"
       - "motion/**"
       - "tools/**"
+      - "practices/**"
       - "licenses/**"
       - "README.md" # the installer table the list reads
       - ".github/workflows/websmith-page.yml"
