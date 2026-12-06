@@ -1,0 +1,9 @@
+# Vendored files stay byte-identical to upstream. Allowlist hits instead of editing them.
+title = "websmith-toolkit"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Vendored session-reels tests use obviously fake credentials (security.mjs line 76: curl -u bob:hunter2hunter2)"
+paths = ['''skills/session-reels/test/security.mjs''']

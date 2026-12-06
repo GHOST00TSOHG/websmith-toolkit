@@ -59,10 +59,12 @@ export type Item = ItemBase &
     | { readonly kind: "motion"; readonly motion: MotionPart; readonly note: string }
     | { readonly kind: "installer"; readonly script: string; readonly writesTo: string; readonly platform: "macos-arm64" | "any" }
     | { readonly kind: "kit"; readonly skills: readonly ItemId[] }
+    | { readonly kind: "tool"; readonly url: string; readonly credit: string; readonly licence: ToolLicence | null; readonly repo: string | null }
+    | { readonly kind: "practice"; readonly url: string; readonly credit: string }
   );
 
 export type ItemKind = Item["kind"];
-export const ITEM_KINDS: readonly ItemKind[] = ["skill", "kit", "animation", "motion", "installer"];
+export const ITEM_KINDS: readonly ItemKind[] = ["skill", "kit", "animation", "motion", "installer", "tool", "practice"];
 
 export interface ToolkitManifest {
   readonly schema: 1;
@@ -93,6 +95,37 @@ function strList(o: Obj, key: string): Result<readonly string[]> {
 
 function oneOf<T extends string>(value: string, allowed: readonly T[]): T | null {
   return allowed.find((a) => a === value) ?? null;
+}
+
+/** External tool links: https only, no credentials, written in a canonical form. */
+export function isHttpsUrl(value: string): boolean {
+  try {
+    const u = new URL(value);
+    if (u.protocol !== "https:" || u.username !== "" || u.password !== "" || !u.hostname.includes(".")) return false;
+    return value === u.href || `${value}/` === u.href || value === u.origin;
+  } catch {
+    return false;
+  }
+}
+
+export const TOOL_LICENCES = ["MIT", "Apache-2.0"] as const;
+export type ToolLicence = (typeof TOOL_LICENCES)[number];
+export function isToolLicence(value: string): value is ToolLicence {
+  return TOOL_LICENCES.some((licence) => licence === value);
+}
+
+function optionalHttps(o: Obj, key: string): Result<string | null> {
+  if (!(key in o) || o[key] === null) return ok(null);
+  const value = str(o, key);
+  if (!value.ok) return value;
+  return isHttpsUrl(value.value) ? ok(value.value) : err(`${key}: must be an https URL`);
+}
+
+function optionalLicence(o: Obj): Result<ToolLicence | null> {
+  if (!("licence" in o) || o["licence"] === null) return ok(null);
+  const value = str(o, "licence");
+  if (!value.ok) return value;
+  return isToolLicence(value.value) ? ok(value.value) : err(`licence: unknown ${value.value}`);
 }
 
 function parseMotion(x: unknown): Result<MotionPart> {
@@ -225,6 +258,26 @@ function parseItem(x: unknown): Result<Item> {
         skills.push(sid.value);
       }
       return ok({ ...base, kind, skills });
+    }
+    case "tool": {
+      const url = str(x, "url");
+      const credit = str(x, "credit");
+      if (!url.ok) return url;
+      if (!credit.ok) return credit;
+      if (!isHttpsUrl(url.value)) return err("url: must be an https URL");
+      const licence = optionalLicence(x);
+      if (!licence.ok) return licence;
+      const repo = optionalHttps(x, "repo");
+      if (!repo.ok) return repo;
+      return ok({ ...base, kind, url: url.value, credit: credit.value, licence: licence.value, repo: repo.value });
+    }
+    case "practice": {
+      const url = str(x, "url");
+      const credit = str(x, "credit");
+      if (!url.ok) return url;
+      if (!credit.ok) return credit;
+      if (!isHttpsUrl(url.value)) return err("url: must be an https URL");
+      return ok({ ...base, kind, url: url.value, credit: credit.value });
     }
     default: {
       const _exhaustive: never = kind;

@@ -4,6 +4,7 @@
 //  - Coding rules: no console.* in src/.
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { TOOLKIT_PATHS } from "./toolkit-paths.ts";
 
 const tracked = execFileSync("git", ["ls-files", "-co", "--exclude-standard"], { encoding: "utf8" })
   .split("\n")
@@ -39,6 +40,17 @@ for (const f of tracked) {
   }
   if (f.startsWith("src/") && /\bconsole\.(log|info|debug|warn|error)\b/.test(text) && !SKIP_EXTERNAL.test(f)) {
     problems.push(`console call in ${f}`);
+  }
+}
+
+// Every directory (or file) build-manifest reads must also trigger the page workflow, or a tools-only
+// edit would never rebuild or redeploy.
+const WORKFLOW = "../.github/workflows/websmith-page.yml";
+{
+  const workflow = readFileSync(WORKFLOW, "utf8");
+  for (const entry of TOOLKIT_PATHS) {
+    const needle = entry.endsWith(".md") ? `"${entry}"` : `"${entry}/**"`;
+    if (!workflow.includes(needle)) problems.push(`${WORKFLOW} paths omit ${needle} (build-manifest reads ${entry})`);
   }
 }
 

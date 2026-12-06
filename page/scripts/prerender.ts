@@ -10,6 +10,8 @@ const KIND_LABEL: Readonly<Record<ItemKind, string>> = {
   animation: "Animations",
   motion: "Motion",
   installer: "Installers",
+  tool: "Tools",
+  practice: "Practices",
 };
 
 const esc = (text: string): string =>
@@ -31,6 +33,10 @@ function kindLabel(item: Item): string {
       return "Animation";
     case "installer":
       return "Installer";
+    case "tool":
+      return "Tool";
+    case "practice":
+      return "Practice";
     case "motion":
       switch (item.motion.part) {
         case "move":
@@ -70,6 +76,13 @@ function details(manifest: ToolkitManifest, item: Item): string {
       return item.note === "" ? `<p class="label">Part of the motion kit</p>` : `<p class="label">About this</p><p>${esc(item.note)}</p>`;
     case "installer":
       return `<p class="label">Script</p><p><code>${esc(item.script)}</code></p><p class="label">Writes to</p><p><code>${esc(item.writesTo)}</code></p><p class="label">Runs on</p><p>Apple Silicon Mac</p>`;
+    case "tool": {
+      const licence = item.licence === null ? "" : `<p class="label">Licence</p><p>${esc(item.licence)}</p>`;
+      const repo = item.repo === null ? "" : `<p><a class="row-repo" href="${esc(item.repo)}" target="_blank" rel="noopener noreferrer">Code on GitHub<span class="sr-only"> for ${esc(item.title)} (opens in a new tab)</span></a></p>`;
+      return `${licence}<p class="label">Credit</p><p>${esc(item.credit)}</p>${repo}`;
+    }
+    case "practice":
+      return `<p class="label">Credit</p><p>${esc(item.credit)}</p>`;
     default: {
       const _exhaustive: never = item;
       return String(_exhaustive);
@@ -78,6 +91,7 @@ function details(manifest: ToolkitManifest, item: Item): string {
 }
 
 function sourceHref(manifest: ToolkitManifest, item: Item): string | null {
+  if (item.kind === "tool" || item.kind === "practice") return item.url;
   const repo = manifest.toolkit.repoUrl;
   if (repo === null) return null;
   const isFolder = !/\.[a-z]+$/i.test(item.sourcePath);
@@ -85,7 +99,7 @@ function sourceHref(manifest: ToolkitManifest, item: Item): string | null {
 }
 
 /** One small line icon per kind of item, drawn once as a sprite and reused by every row. */
-type IconId = "skill" | "animation" | "move" | "transition" | "kit" | "installer";
+type IconId = "skill" | "animation" | "move" | "transition" | "kit" | "installer" | "tool" | "practice";
 const ICON_PATHS: Readonly<Record<IconId, string>> = {
   skill: '<path d="M4 2.5h5.5L12 5v8.5H4z" /><path d="M9.5 2.5V5H12M6 8h4M6 10.5h4" />',
   animation: '<circle cx="8" cy="8" r="5.5" stroke-dasharray="1.6 1.9" /><circle cx="8" cy="8" r="1.6" />',
@@ -93,6 +107,8 @@ const ICON_PATHS: Readonly<Record<IconId, string>> = {
   transition: '<rect x="2.5" y="3.5" width="7" height="6" rx="1" /><rect x="6.5" y="6.5" width="7" height="6" rx="1" />',
   kit: '<path d="M2 4.5h4l1.2 1.5H14v7H2z" />',
   installer: '<path d="M8 2.5v7M5 6.5l3 3 3-3" /><path d="M2.5 10.5v3h11v-3" />',
+  tool: '<rect x="2.5" y="3.5" width="11" height="9" rx="1.5" /><path d="M8 6.5v3M6.5 8h3" />',
+  practice: '<rect x="3.5" y="3.5" width="9" height="9" rx="1" /><path d="m5.5 8.2 1.7 1.7 3.3-3.6" />',
 };
 function iconOf(item: Item): IconId {
   return item.kind === "motion" ? item.motion.part : item.kind;
@@ -102,10 +118,14 @@ function iconSprite(): string {
   return `<svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>${symbols}</defs></svg>`;
 }
 
-/** One row: the name is a real button that opens the row's details (with the Source link) under it. */
+function sourceLinkLabel(item: Item): "Website" | "Source" {
+  return item.kind === "tool" || item.kind === "practice" ? "Website" : "Source";
+}
+
+/** One row: the name is a real button that opens the row's details (with the Website or Source link) under it. */
 function row(manifest: ToolkitManifest, item: Item, index: number): string {
   const href = sourceHref(manifest, item);
-  const source = href === null ? "" : `<p><a class="row-source" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> for ${esc(item.title)} (opens in a new tab)</span></a></p>`;
+  const source = href === null ? "" : `<p><a class="row-source" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${sourceLinkLabel(item)}<span class="sr-only"> for ${esc(item.title)} (opens in a new tab)</span></a></p>`;
   const kindText = item.group === "core" ? kindLabel(item) : `${kindLabel(item)} · ${GROUP_LABEL[item.group]}`;
   return `<li class="row${index % 2 === 1 ? " alt" : ""}" id="item-${item.id}" data-id="${item.id}" data-kind="${item.kind}" data-group="${item.group}" data-tags="${esc(item.tags.join(" "))}">
   <div class="row-line">

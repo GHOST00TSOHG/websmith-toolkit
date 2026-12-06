@@ -1,0 +1,11 @@
+The 14 UI skills under skills/ listed below are copied from
+https://github.com/ibelick/skills at commit aa3806d9817883d1c9d7a0a31d14d22d2da06571.
+
+  baseline-ui, component-canvas, create-canvas, create-design-md,
+  device-frames, extract-taste, filming-software, fixing-accessibility,
+  fixing-metadata, fixing-motion-performance, improve-ui,
+  photographing-software, session-reels, ui-skills-root
+
+Copyright (c) 2026 Julien Thibeaut (Ibelick).
+Licensed under the MIT License. The licence text is in LICENSE
+in this folder, and a copy is in each skill folder.

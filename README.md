@@ -13,6 +13,9 @@ This repository may start private. Raw fetch URLs work for anyone only after it 
 - `animations/thinking-orbs/` — vendored ThinkingOrbs engine, demo, and how-to
 - `page/` — the Websmith page: this toolkit as one browsable list, built for GitHub Pages (see `page/README.md`)
 - `kits/` — five learning kits (VFX, web UI, animation, bots, paper pop-up world) with reference code and roadmaps; see `kits/README.md`
+- `tools/` — third-party tools to use alongside the toolkit (not bundled)
+- `practices/` — short practice cards (a tip and a link, not bundled code)
+- `licenses/ibelick-skills/` — MIT licence and credit for the Ibelick UI skills
 - `skills/` — portable builder skills (markdown):
   - `admin-backoffice` — roles, tables, and an append-only audit log for admin software
   - `audio-reactive-visuals`
@@ -25,6 +28,7 @@ This repository may start private. Raw fetch URLs work for anyone only after it 
   - `thinking-orbs` — dotted AI thinking and loading indicators (web or SwiftUI)
   - `web-motion-libraries` — Three.js WebGPU/TSL status, GSAP ScrollTrigger, and the React cleanup hook
   - `free-realistic-characters` — a free Blender-to-phone stack for realistic original characters
+  - 14 UI skills from [Ibelick](https://github.com/ibelick/skills) (MIT, commit `aa3806d`): `baseline-ui`, `component-canvas`, `create-canvas`, `create-design-md`, `device-frames`, `extract-taste`, `filming-software`, `fixing-accessibility`, `fixing-metadata`, `fixing-motion-performance`, `improve-ui`, `photographing-software`, `session-reels`, `ui-skills-root`
   - 37 more skills from the five kits, listed by kit in `kits/README.md`
 - `LICENSE` — MIT, for the files in this repository
 
@@ -108,5 +112,13 @@ Files in this repository are MIT (see `LICENSE`), except where a bundled third-p
 - **Expy-Kit** (not bundled here) — GNU GPL v3, from the license block in [`__init__.py`](https://github.com/pKrime/Expy-Kit/blob/main/__init__.py) (the repository has no separate LICENSE file).
 - **glTF Transform** (not bundled here) — MIT. Source: [LICENSE.md](https://github.com/donmccurdy/glTF-Transform/blob/main/LICENSE.md).
 - **meshoptimizer** (not bundled here) — MIT. Source: [LICENSE.md](https://github.com/zeux/meshoptimizer/blob/master/LICENSE.md).
+- **Ibelick UI skills** — MIT. Copyright 2026 Julien Thibeaut (Ibelick), copied from [ibelick/skills](https://github.com/ibelick/skills) at commit `aa3806d9817883d1c9d7a0a31d14d22d2da06571`. See `licenses/ibelick-skills/` and the LICENSE and NOTICE files in each of those skill folders.
+- **Neueface** (not bundled here) — a native Mac app by Ibelick, linked from `tools/neueface.md`. See [neueface.com](https://neueface.com).
+- **Mesurer** (not bundled here) — MIT. Copyright 2026 Julien Thibeaut (Ibelick). The GitHub API reports the licence as "Other", but [LICENSE](https://github.com/ibelick/mesurer/blob/main/LICENSE) is the standard MIT text. Site: [mesurer.dev](https://mesurer.dev).
+- **UI Skills** (not bundled here) — MIT. Copyright 2026 Julien Thibeaut (Ibelick). Site: [ui-skills.com](https://www.ui-skills.com).
+- **prompt-kit** (not bundled here) — MIT. Copyright 2025 Julien Thibeaut (Ibelick). Site: [prompt-kit.com](https://prompt-kit.com).
+- **Motion-Primitives** (not bundled here) — MIT. Copyright 2024 Ibelick. This card is the free kit, not the paid Pro version. Site: [motion-primitives.com](https://motion-primitives.com).
+- **Zola** (not bundled here) — Apache License 2.0. By Ibelick. Site: [zola.chat](https://zola.chat).
+- **JS size budget in CI** (not bundled here) — a practice credited to a tip from [Sharkey2point0](https://x.com/Sharkey2point0/status/2128935046706864416): put a mobile JS budget check on every pull request, with a 3% limit. See `practices/js-size-budget-in-ci.md`.
 
 The installers download official upstream binaries. They do not vendor those binaries in this repository.

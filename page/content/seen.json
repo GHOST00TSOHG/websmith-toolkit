@@ -40,6 +40,11 @@
       "addedAt": "2026-11-22T12:09:58-05:00",
       "updatedAt": "2026-11-22T12:09:58-05:00"
     },
+    "skill-baseline-ui": {
+      "hash": "fea3322f36d58fda",
+      "addedAt": "2026-12-06T07:11:35-05:00",
+      "updatedAt": "2026-12-06T07:11:35-05:00"
+    },
     "skill-blender-python-scripting": {
       "hash": "5298ff715d99295a",
       "addedAt": "2026-11-24T07:27:50-05:00",
@@ -60,25 +65,75 @@
       "addedAt": "2026-11-24T07:27:50-05:00",
       "updatedAt": "2026-11-24T07:27:50-05:00"
     },
+    "skill-component-canvas": {
+      "hash": "ef2d4b55a2ab83b5",
+      "addedAt": "2026-12-06T07:11:35-05:00",
+      "updatedAt": "2026-12-06T07:11:35-05:00"
+    },
     "skill-compositing-color-and-hdr": {
       "hash": "d30e37ca70bbedfb",
       "addedAt": "2026-11-24T07:27:50-05:00",
       "updatedAt": "2026-11-24T07:27:50-05:00"
+    },
+    "skill-create-canvas": {
+      "hash": "a2043194d190b49f",
+      "addedAt": "2026-12-06T07:11:35-05:00",
+      "updatedAt": "2026-12-06T07:11:35-05:00"
+    },
+    "skill-create-design-md": {
+      "hash": "adba4fa94a9ca029",
+      "addedAt": "2026-12-06T07:11:35-05:00",
+      "updatedAt": "2026-12-06T07:11:35-05:00"
     },
     "skill-design-systems-and-tokens": {
       "hash": "5555135c4b1065fd",
       "addedAt": "2026-11-24T07:27:50-05:00",
       "updatedAt": "2026-11-24T07:27:50-05:00"
     },
+    "skill-device-frames": {
+      "hash": "fb743a64a514880d",
+      "addedAt": "2026-12-06T07:11:35-05:00",
+      "updatedAt": "2026-12-06T07:11:35-05:00"
+    },
     "skill-diorama-camera-and-tilt-shift": {
       "hash": "e0943d4c7c4ff5f9",
       "addedAt": "2026-11-24T07:27:50-05:00",
       "updatedAt": "2026-11-24T07:27:50-05:00"
     },
+    "skill-extract-taste": {
+      "hash": "dc71887f3c984484",
+      "addedAt": "2026-12-06T07:11:35-05:00",
+      "updatedAt": "2026-12-06T07:11:35-05:00"
+    },
+    "skill-filming-software": {
+      "hash": "8dfe14861f02fb05",
+      "addedAt": "2026-12-06T07:11:35-05:00",
+      "updatedAt": "2026-12-06T07:11:35-05:00"
+    },
+    "skill-fixing-accessibility": {
+      "hash": "549261e8a53b53a1",
+      "addedAt": "2026-12-06T07:11:35-05:00",
+      "updatedAt": "2026-12-06T07:11:35-05:00"
+    },
+    "skill-fixing-metadata": {
+      "hash": "b8315ff95a92dcfa",
+      "addedAt": "2026-12-06T07:11:35-05:00",
+      "updatedAt": "2026-12-06T07:11:35-05:00"
+    },
+    "skill-fixing-motion-performance": {
+      "hash": "0a2d654902bc0426",
+      "addedAt": "2026-12-06T07:11:35-05:00",
+      "updatedAt": "2026-12-06T07:11:35-05:00"
+    },
     "skill-fluid-simulation": {
       "hash": "ab8134b06ad10c10",
       "addedAt": "2026-11-24T07:27:50-05:00",
       "updatedAt": "2026-11-24T07:27:50-05:00"
+    },
+    "skill-free-realistic-characters": {
+      "hash": "7b16bd8a0cb38c87",
+      "addedAt": "2026-12-05T08:34:00-05:00",
+      "updatedAt": "2026-12-05T08:34:00-05:00"
     },
     "skill-frontend-architecture-and-frameworks": {
       "hash": "9d947986090c25bb",
@@ -89,6 +144,11 @@
       "hash": "8b618659d76f7a8f",
       "addedAt": "2026-11-24T07:27:50-05:00",
       "updatedAt": "2026-11-24T07:27:50-05:00"
+    },
+    "skill-improve-ui": {
+      "hash": "fa2ac808f6d9dab7",
+      "addedAt": "2026-12-06T07:11:35-05:00",
+      "updatedAt": "2026-12-06T07:11:35-05:00"
     },
     "skill-installable-pwa": {
       "hash": "13d8b61f7fb86abf",
@@ -145,6 +205,11 @@
       "addedAt": "2026-11-24T07:27:50-05:00",
       "updatedAt": "2026-11-24T07:27:50-05:00"
     },
+    "skill-photographing-software": {
+      "hash": "999bc9130229c4af",
+      "addedAt": "2026-12-06T07:11:35-05:00",
+      "updatedAt": "2026-12-06T07:11:35-05:00"
+    },
     "skill-procedural-and-physics-animation": {
       "hash": "063ee3e88d8249d3",
       "addedAt": "2026-11-24T07:27:50-05:00",
@@ -180,6 +245,11 @@
       "addedAt": "2026-11-24T07:27:50-05:00",
       "updatedAt": "2026-11-24T07:27:50-05:00"
     },
+    "skill-session-reels": {
+      "hash": "112dc22178469850",
+      "addedAt": "2026-12-06T07:11:35-05:00",
+      "updatedAt": "2026-12-06T07:11:35-05:00"
+    },
     "skill-ship-whole-app": {
       "hash": "dcc03c0a3ad08f33",
       "addedAt": "2026-11-23T09:09:02-05:00",
@@ -210,6 +280,11 @@
       "addedAt": "2026-11-22T16:22:36-05:00",
       "updatedAt": "2026-11-22T16:22:36-05:00"
     },
+    "skill-ui-skills-root": {
+      "hash": "d4e1033f91046716",
+      "addedAt": "2026-12-06T07:11:35-05:00",
+      "updatedAt": "2026-12-06T07:11:35-05:00"
+    },
     "skill-vfx-state-of-the-art-2026": {
       "hash": "b3df60f173a60445",
       "addedAt": "2026-11-24T07:27:50-05:00",
@@ -233,7 +308,7 @@
     "skill-websmith-page": {
       "hash": "74ca1e528f14f46a",
       "addedAt": "2026-11-24T18:04:38-05:00",
-      "updatedAt": "2026-11-29T08:09:11-05:00"
+      "updatedAt": "2026-11-29T08:27:03-05:00"
     },
     "skill-xpbd-and-constraint-solvers": {
       "hash": "1ec1e78837632acd",
@@ -434,6 +509,41 @@
       "hash": "a79a302e80d4791d",
       "addedAt": "2026-11-22T12:09:58-05:00",
       "updatedAt": "2026-11-22T12:09:58-05:00"
+    },
+    "tool-mesurer": {
+      "hash": "1e5f49fdb4fc320d",
+      "addedAt": "2026-12-06T07:11:35-05:00",
+      "updatedAt": "2026-12-06T07:11:35-05:00"
+    },
+    "tool-motion-primitives": {
+      "hash": "0f101f7862a38a13",
+      "addedAt": "2026-12-06T07:11:35-05:00",
+      "updatedAt": "2026-12-06T07:11:35-05:00"
+    },
+    "tool-neueface": {
+      "hash": "273442f2ce8ca0d2",
+      "addedAt": "2026-12-06T07:11:35-05:00",
+      "updatedAt": "2026-12-06T07:11:35-05:00"
+    },
+    "tool-prompt-kit": {
+      "hash": "ed25cc4aa486a750",
+      "addedAt": "2026-12-06T07:11:35-05:00",
+      "updatedAt": "2026-12-06T07:11:35-05:00"
+    },
+    "tool-ui-skills": {
+      "hash": "388563d2f74b4756",
+      "addedAt": "2026-12-06T07:11:35-05:00",
+      "updatedAt": "2026-12-06T07:11:35-05:00"
+    },
+    "tool-zola": {
+      "hash": "174d0813f1d3f51e",
+      "addedAt": "2026-12-06T07:11:35-05:00",
+      "updatedAt": "2026-12-06T07:11:35-05:00"
+    },
+    "practice-js-size-budget-in-ci": {
+      "hash": "24233dae9423a21d",
+      "addedAt": "2026-12-06T07:35:59-05:00",
+      "updatedAt": "2026-12-06T07:35:59-05:00"
     }
   }
 }

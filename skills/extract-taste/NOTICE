@@ -1,0 +1,12 @@
+This skill is copied from https://github.com/ibelick/skills
+at commit aa3806d9817883d1c9d7a0a31d14d22d2da06571.
+
+Copyright (c) 2026 Julien Thibeaut (Ibelick).
+Licensed under the MIT License. See LICENSE in this folder,
+or licenses/ibelick-skills/LICENSE.
+
+Known gaps in scripts/measure.mjs (upstream, not patched here):
+- the Chrome spawn has no 'error' listener, so ENOENT or a crash can leave the taste-* profile and an unhandled error
+- no SIGINT/SIGTERM cleanup
+- no timeout on CDP calls
+- the site and shot commands accept any scheme, including file://, chrome:// and link-local http, with no allowlist

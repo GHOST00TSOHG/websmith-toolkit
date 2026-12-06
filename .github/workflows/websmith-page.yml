@@ -17,6 +17,9 @@ on:
       - "animations/**"
       - "install/**"
       - "motion/**"
+      - "tools/**"
+      - "practices/**"
+      - "licenses/**"
       - "README.md" # the installer table the list reads
       - ".github/workflows/websmith-page.yml"
       - "page/deploy/websmith-page.yml"
@@ -51,6 +54,8 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npm run check:dist
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=chromium --project=chromium-subpath
       - uses: actions/upload-pages-artifact@v4
         with:
           path: page/dist

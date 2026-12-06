@@ -16,7 +16,7 @@ test("every toolkit item is one list row with a name, a short description and a 
   await page.goto("./");
   await expect(page.locator("li.row")).toHaveCount(manifest.items.length);
   await expect(page.locator("article, .card")).toHaveCount(0);
-  for (const kind of ["skill", "kit", "animation", "motion", "installer"]) {
+  for (const kind of ["skill", "kit", "animation", "motion", "installer", "tool", "practice"]) {
     await expect(page.locator(`li.row[data-kind="${kind}"]`)).toHaveCount(kindCount(kind));
   }
   const descs = await page.locator(".row-desc").allTextContents();
@@ -60,12 +60,13 @@ test("nothing in a row moves on hover", async ({ page }) => {
 test("typing in search narrows the list and announces the count", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("searchbox", { name: "Search the toolkit" }).fill("orb");
+  // Wait for the hash (debounce finished and the list re-rendered) before counting.
+  await expect(page).toHaveURL(/#q=orb/);
   await expect(page.locator(visible).first()).toBeVisible();
   const n = await page.locator(visible).count();
   expect(n).toBeGreaterThan(0);
   expect(n).toBeLessThan(manifest.items.length);
   await expect(page.locator("#result-count")).toHaveText(`Showing ${n} of ${manifest.items.length} items`);
-  expect(page.url()).toContain("#q=orb");
   await page.getByRole("searchbox").fill("zzzz-nothing");
   await expect(page.locator("#empty")).toBeVisible();
   await page.getByRole("button", { name: "Clear" }).click();
@@ -103,6 +104,116 @@ test("source links point at the toolkit repository at the pinned commit", async 
   await page.goto("./");
   const href = await page.locator("#item-skill-thinking-orbs .row-source").getAttribute("href");
   expect(href).toBe(`https://github.com/GHOST00TSOHG/websmith-toolkit/blob/${manifest.toolkit.sha}/skills/thinking-orbs/SKILL.md`);
+});
+
+const tools = manifest.items.filter((item) => item.kind === "tool");
+
+test("tool cards link to their website, and show licence and credit", async ({ page }) => {
+  await page.goto("./");
+  expect(tools.length).toBeGreaterThan(0);
+  for (const tool of tools) {
+    const row = page.locator(`#item-${tool.id}`);
+    await expect(row.locator(".row-desc")).toHaveText(tool.oneLiner);
+    expect(await row.locator(".row-source").getAttribute("href")).toBe(tool.url);
+    await row.locator("button.row-open").click();
+    await expect(row.locator(".row-more")).toContainText(tool.credit);
+    if (tool.licence !== null) await expect(row.locator(".row-more")).toContainText(tool.licence);
+    if (tool.repo !== null) expect(await row.locator(".row-repo").getAttribute("href")).toBe(tool.repo);
+    await row.locator("button.row-open").click();
+  }
+});
+
+const practices = manifest.items.filter((item) => item.kind === "practice");
+
+test("practice cards link to their source and show credit", async ({ page }) => {
+  await page.goto("./");
+  expect(practices.length).toBeGreaterThan(0);
+  for (const practice of practices) {
+    const row = page.locator(`#item-${practice.id}`);
+    await expect(row.locator(".row-desc")).toHaveText(practice.oneLiner);
+    expect(await row.locator(".row-source").getAttribute("href")).toBe(practice.url);
+    await row.locator("button.row-open").click();
+    await expect(row.locator(".row-more")).toContainText(practice.credit);
+    await row.locator("button.row-open").click();
+  }
+});
+
+test("link labels match their targets", async ({ page }) => {
+  await page.goto("./");
+  for (const item of manifest.items) {
+    const link = page.locator(`#item-${item.id} .row-source`);
+    if ((await link.count()) === 0) continue;
+    const href = await link.getAttribute("href");
+    const label = await link.evaluate((el) => (el.childNodes[0]?.textContent ?? "").trim());
+    if (item.kind === "tool" || item.kind === "practice") {
+      expect(label, item.id).toBe("Website");
+      expect(href, item.id).toBe(item.url);
+    } else {
+      expect(label, item.id).toBe("Source");
+      expect(href, item.id).toContain("github.com/GHOST00TSOHG/websmith-toolkit/");
+    }
+  }
+});
+
+// list.css 243-253: an alternate row gets a hover fill and a solid open fill.
+test("an alternate row gets a fill on hover and a solid fill when open", async ({ page }) => {
+  await page.goto("./");
+  const row = page.locator("li.row.alt").first();
+  const line = row.locator(".row-line");
+  await expect(row).toBeVisible();
+  const rest = await line.evaluate((el) => getComputedStyle(el).backgroundColor);
+  await line.hover();
+  const hovered = await line.evaluate((el) => getComputedStyle(el).backgroundColor);
+  expect(hovered, "hover fill should change the alternate-row background").not.toBe(rest);
+  await row.locator("button.row-open").click();
+  const open = await line.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return { background: s.backgroundColor, color: s.color };
+  });
+  const expected = await page.evaluate(() => {
+    const probe = document.createElement("div");
+    probe.style.background = "var(--neon-fill)";
+    probe.style.color = "var(--on-neon)";
+    document.body.append(probe);
+    const s = getComputedStyle(probe);
+    const out = { background: s.backgroundColor, color: s.color };
+    probe.remove();
+    return out;
+  });
+  expect(open.background, "open fill should be --neon-fill").toBe(expected.background);
+  expect(open.color, "open text should be --on-neon").toBe(expected.color);
+  expect(open.background).not.toBe(hovered);
+});
+
+// list.css 231-238: desktop titles stay on one line with ellipsis.
+test("desktop titles stay on one line with ellipsis", async ({ browser }) => {
+  const desk = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await desk.newPage();
+  await page.goto("./");
+  const styles = await page.locator(".row-name").first().evaluate((el) => {
+    const s = getComputedStyle(el);
+    return { overflow: s.overflow, textOverflow: s.textOverflow, whiteSpace: s.whiteSpace, height: el.getBoundingClientRect().height };
+  });
+  expect(styles.overflow).toBe("hidden");
+  expect(styles.textOverflow).toBe("ellipsis");
+  expect(styles.whiteSpace).toBe("nowrap");
+  expect(styles.height).toBeLessThanOrEqual(30);
+  await desk.close();
+});
+
+// list.css 351-353: on a phone the description wraps.
+test("on a phone the description wraps", async ({ browser }) => {
+  const phone = await browser.newContext({ viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true });
+  const page = await phone.newPage();
+  await page.goto("./");
+  const styles = await page.locator(".row-desc").first().evaluate((el) => {
+    const s = getComputedStyle(el);
+    return { overflow: s.overflow, textOverflow: s.textOverflow, whiteSpace: s.whiteSpace };
+  });
+  expect(styles.whiteSpace).toBe("normal");
+  expect(styles.overflow).toBe("visible");
+  expect(styles.textOverflow).not.toBe("ellipsis");
+  await phone.close();
 });
 
 for (const theme of ["dark", "light"] as const) {
