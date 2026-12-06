@@ -112,10 +112,14 @@ function iconSprite(): string {
   return `<svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>${symbols}</defs></svg>`;
 }
 
-/** One row: the name is a real button that opens the row's details (with the Source link) under it. */
+function sourceLinkLabel(item: Item): "Website" | "Source" {
+  return item.kind === "tool" ? "Website" : "Source";
+}
+
+/** One row: the name is a real button that opens the row's details (with the Website or Source link) under it. */
 function row(manifest: ToolkitManifest, item: Item, index: number): string {
   const href = sourceHref(manifest, item);
-  const source = href === null ? "" : `<p><a class="row-source" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> for ${esc(item.title)} (opens in a new tab)</span></a></p>`;
+  const source = href === null ? "" : `<p><a class="row-source" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${sourceLinkLabel(item)}<span class="sr-only"> for ${esc(item.title)} (opens in a new tab)</span></a></p>`;
   const kindText = item.group === "core" ? kindLabel(item) : `${kindLabel(item)} · ${GROUP_LABEL[item.group]}`;
   return `<li class="row${index % 2 === 1 ? " alt" : ""}" id="item-${item.id}" data-id="${item.id}" data-kind="${item.kind}" data-group="${item.group}" data-tags="${esc(item.tags.join(" "))}">
   <div class="row-line">

@@ -3,6 +3,13 @@
 ## State: LIVE since Nov 24 2026, 7:07 PM ET at https://ghost00tsohg.github.io/websmith-toolkit/
 `websmith-page` was fast-forwarded into `main` (95f62f4). **Auto-rebuild is ON** (Nov 24 2026, 7:17 PM ET): `.github/workflows/websmith-page.yml` (Node 24) runs `npm ci`, `npm run check`, `npm run build`, `npm run check:dist` and deploys to Pages on every push to `main` that touches `page/`, the toolkit folders or `README.md`, and on manual dispatch. Pages source: GitHub Actions. First run green: https://github.com/GHOST00TSOHG/websmith-toolkit/actions/runs/45516788622 (main d4e50f2). The temporary `gh-pages` branch was deleted after that run was verified live. HTTPS is enforced. This is the only Pages site on the account (checklist item 20).
 
+## Ibelick review follow-up (Dec 6 2026)
+PR #1 review fixes on `add-ibelick-skills` (new commits only; history was not rewritten).
+
+- Future vendoring goes in its own commit. The original Ibelick import (`cb3bb43`) mixed vendoring with the new `tool` kind and CSS changes, so the pure-vendor diff cannot be reviewed alone. That will not be rewritten.
+- `seen.json`: `skill-websmith-page` `updatedAt` on main (`2026-11-29T08:09:11-05:00`) was behind git (`SKILL.md` last changed in `1c7c3a7` at `2026-11-29T08:27:03-05:00`, same content hash already in the ledger). The ledger writer always takes git dates for file-backed items, so reverting the date would come back on the next `npm run build`. `skill-free-realistic-characters` was missing from the ledger on main after `054afb3` added the skill; the entry uses that commit's date and is not Ibelick work.
+- Tool-card URLs skip the third-party-host gate in `scripts/check-dist.ts` by design. A human must review each new `tools/*.md` URL before it ships.
+
 ## R7 follow-up: no login block in Settings (Nov 29 2026)
 The owner asked for the block to be removed as not useful.
 
@@ -44,7 +51,6 @@ The owner asked for the block to be removed as not useful.
 Name, theme, sync time and toolkit version carry over. A saved webhook, key and connected tools are deleted on the first load (not recoverable by a rollback). Old `#setup=` links open the page and do nothing; the link text stays in the address bar and may still hold a key, so rotate any key that was shared that way. A tab still running the old page could write a webhook again; the next load of the new page deletes it. The older migration from `ws.v1.*` keys is unchanged for the values that are kept.
 
 ## Open (found, not changed)
-- List: striped rows get no hover fill (`src/styles/list.css`: `.row.alt > .row-line` outranks `.row-line:hover`). The brief kept the list as it is.
 - `tests/e2e/cloth.spec.ts` "ripples without folding over" fails now and then in Chromium.
 - The comment at the top of `.github/workflows/websmith-page.yml` still says "STAGED, NOT ACTIVE". Left alone.
 

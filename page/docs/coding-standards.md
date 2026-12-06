@@ -47,3 +47,12 @@ Short on purpose. When this and `docs/specs/SCOPE.md` disagree, SCOPE wins.
 - `npm run check`, `npm run build`, `npm run check:dist` green.
 - Review your own diff for personal data, secrets, bypassed consent and lost settings.
 - Commit messages: imperative subject, body says why.
+
+## Toolkit catalogue
+- CI must rebuild the page when any folder `build-manifest.ts` reads changes (`tools/` included), and when `licenses/` changes. `scripts/check-repo.ts` fails if a directory the manifest reads is missing from `.github/workflows/websmith-page.yml` paths. Playwright (Chromium) runs in CI after `check:dist` and before the deploy job.
+- CSS behaviour the list relies on (alternate-row hover and open fill, one-line ellipsis on desktop, wrap on a phone) must have a Playwright assertion.
+- Link labels match their targets: a product site is labelled "Website"; a path in this repository is labelled "Source".
+- One definition per concept: the licence list and the HTTPS URL validator live in `src/core/manifest.ts`. Licence on a tool card is `"MIT" | "Apache-2.0" | null`. Tests read tool-card text from the generated manifest, not a second table.
+- Tool-card URLs skip the third-party-host gate in `scripts/check-dist.ts` by design. A human must review each new `tools/*.md` URL before it ships.
+- Vendored third-party folders keep a LICENSE identical to the shared upstream copy and a NOTICE that names the pinned commit. `check-licenses.ts` enforces this. Do not patch upstream files; record known gaps in that folder's NOTICE. If a scanner hits a fake secret in vendored test fixtures, allowlist the path (see `.gitleaks.toml`) rather than editing the file.
+- Vendoring is its own commit, separate from page or CSS changes, so the upstream copy can be reviewed alone.

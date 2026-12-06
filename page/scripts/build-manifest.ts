@@ -10,14 +10,14 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { GROUPS, KIT_TOPICS, parseManifest, type Group, type KitTopic } from "../src/core/manifest.ts";
+import { GROUPS, KIT_TOPICS, isHttpsUrl, isToolLicence, parseManifest, type Group, type KitTopic, type ToolLicence } from "../src/core/manifest.ts";
+import { TOOLKIT_PATHS } from "./toolkit-paths.ts";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const OUT = "src/generated/toolkit.manifest.json";
 const LEDGER = "content/seen.json";
 const MAX_LINE = 100;
 const MAX_WORDS = 15;
-const TOOLKIT_PATHS = ["skills", "kits", "animations", "install", "motion", "tools", "README.md"];
 const checkOnly = process.argv.includes("--check");
 
 function git(...args: string[]): string {
@@ -235,7 +235,6 @@ function skillTitle(dir: string, heading: string | undefined): string {
   return heading !== undefined && heading.toLowerCase() !== dir ? heading : titleFromDir(dir);
 }
 
-const TOOL_LICENCES = ["MIT", "Apache-2.0"] as const;
 
 // Tools: one markdown file per tool in tools/, with url and credit in the front matter.
 if (existsSync(join(ROOT, "tools"))) {
@@ -253,7 +252,7 @@ if (existsSync(join(ROOT, "tools"))) {
   }
 }
 
-function parseToolFile(text: string, file: string): { title: string; url: string; credit: string; licence: string | null; repo: string | null } {
+function parseToolFile(text: string, file: string): { title: string; url: string; credit: string; licence: ToolLicence | null; repo: string | null } {
   const m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text);
   if (m === null) return fail(`${file} needs url and credit front matter`);
   const fields: Record<string, string> = {};
@@ -265,24 +264,15 @@ function parseToolFile(text: string, file: string): { title: string; url: string
   }
   const url = fields["url"] ?? fail(`${file} is missing url`);
   const credit = fields["credit"] ?? fail(`${file} is missing credit`);
-  if (!isToolUrl(url)) return fail(`${file} url must be a plain https URL`);
+  if (!isHttpsUrl(url)) return fail(`${file} url must be a plain https URL`);
   const repo = fields["repo"] ?? null;
-  if (repo !== null && !isToolUrl(repo)) return fail(`${file} repo must be a plain https URL`);
-  const licence = fields["licence"] ?? null;
-  if (licence !== null && !TOOL_LICENCES.some((l) => l === licence)) return fail(`${file} has an unknown licence: ${licence}`);
+  if (repo !== null && !isHttpsUrl(repo)) return fail(`${file} repo must be a plain https URL`);
+  const licenceField = fields["licence"] ?? null;
+  if (licenceField !== null && !isToolLicence(licenceField)) return fail(`${file} has an unknown licence: ${licenceField}`);
+  const licence = licenceField === null || !isToolLicence(licenceField) ? null : licenceField;
   const heading = /^# (.+)$/m.exec(m[2] ?? "");
   const title = heading?.[1] ?? titleFromDir(file.replace(/\.md$/, ""));
   return { title, url, credit, licence, repo };
-}
-
-function isToolUrl(value: string): boolean {
-  try {
-    const u = new URL(value);
-    if (u.protocol !== "https:" || u.username !== "" || u.password !== "" || !u.hostname.includes(".")) return false;
-    return value === u.href || `${value}/` === u.href || value === u.origin;
-  } catch {
-    return false;
-  }
 }
 
 // ---- checks on the hand-written files

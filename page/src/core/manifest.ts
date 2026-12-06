@@ -59,7 +59,7 @@ export type Item = ItemBase &
     | { readonly kind: "motion"; readonly motion: MotionPart; readonly note: string }
     | { readonly kind: "installer"; readonly script: string; readonly writesTo: string; readonly platform: "macos-arm64" | "any" }
     | { readonly kind: "kit"; readonly skills: readonly ItemId[] }
-    | { readonly kind: "tool"; readonly url: string; readonly credit: string; readonly licence: string | null; readonly repo: string | null }
+    | { readonly kind: "tool"; readonly url: string; readonly credit: string; readonly licence: ToolLicence | null; readonly repo: string | null }
   );
 
 export type ItemKind = Item["kind"];
@@ -96,17 +96,22 @@ function oneOf<T extends string>(value: string, allowed: readonly T[]): T | null
   return allowed.find((a) => a === value) ?? null;
 }
 
-/** External tool links: https only, no credentials. */
+/** External tool links: https only, no credentials, written in a canonical form. */
 export function isHttpsUrl(value: string): boolean {
   try {
     const u = new URL(value);
-    return u.protocol === "https:" && u.username === "" && u.password === "" && u.hostname.includes(".");
+    if (u.protocol !== "https:" || u.username !== "" || u.password !== "" || !u.hostname.includes(".")) return false;
+    return value === u.href || `${value}/` === u.href || value === u.origin;
   } catch {
     return false;
   }
 }
 
-const TOOL_LICENCES = ["MIT", "Apache-2.0"] as const;
+export const TOOL_LICENCES = ["MIT", "Apache-2.0"] as const;
+export type ToolLicence = (typeof TOOL_LICENCES)[number];
+export function isToolLicence(value: string): value is ToolLicence {
+  return TOOL_LICENCES.some((licence) => licence === value);
+}
 
 function optionalHttps(o: Obj, key: string): Result<string | null> {
   if (!(key in o) || o[key] === null) return ok(null);
@@ -115,11 +120,11 @@ function optionalHttps(o: Obj, key: string): Result<string | null> {
   return isHttpsUrl(value.value) ? ok(value.value) : err(`${key}: must be an https URL`);
 }
 
-function optionalLicence(o: Obj): Result<string | null> {
+function optionalLicence(o: Obj): Result<ToolLicence | null> {
   if (!("licence" in o) || o["licence"] === null) return ok(null);
   const value = str(o, "licence");
   if (!value.ok) return value;
-  return TOOL_LICENCES.some((l) => l === value.value) ? ok(value.value) : err(`licence: unknown ${value.value}`);
+  return isToolLicence(value.value) ? ok(value.value) : err(`licence: unknown ${value.value}`);
 }
 
 function parseMotion(x: unknown): Result<MotionPart> {
