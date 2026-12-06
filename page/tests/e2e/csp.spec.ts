@@ -7,8 +7,11 @@ test("the policy blocks connections to any other origin", async ({ page }) => {
   await page.goto("./");
   const result = await page.evaluate(async (url) => {
     let violated = false;
-    document.addEventListener("securitypolicyviolation", () => {
-      violated = true;
+    const seen = new Promise<void>((resolve) => {
+      document.addEventListener("securitypolicyviolation", () => {
+        violated = true;
+        resolve();
+      });
     });
     let allowed = true;
     try {
@@ -16,7 +19,8 @@ test("the policy blocks connections to any other origin", async ({ page }) => {
     } catch {
       allowed = false;
     }
-    await new Promise((done) => setTimeout(done, 100)); // the violation event is queued after the fetch fails
+    // The violation event is queued after the fetch fails: wait for it, with a ceiling, not a fixed 100 ms.
+    await Promise.race([seen, new Promise((done) => setTimeout(done, 3000))]);
     return { allowed, violated };
   }, OTHER_ORIGIN);
   expect(result.allowed).toBe(false);

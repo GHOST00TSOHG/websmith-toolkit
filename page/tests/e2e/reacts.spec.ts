@@ -10,18 +10,24 @@ const look = (target: Locator) =>
     return [s.transform, s.scale, s.translate, s.boxShadow, s.borderTopColor, s.backgroundColor, s.color, s.filter].join("|");
   });
 
+/** Resolves once every finite transition and animation on the element has finished (looping ones, like a pulse, never do). */
+const settled = (target: Locator) =>
+  target.evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime ?? 0)).map((a) => a.finished.catch(() => null))));
+
 async function reacts(page: Page, target: Locator, what: string, press = true): Promise<void> {
   await target.scrollIntoViewIfNeeded();
   await page.mouse.move(2, 2);
-  await page.waitForTimeout(80);
+  await settled(target);
   const rest = await look(target);
   await target.hover();
-  await page.waitForTimeout(170);
+  // A transition runs on the compositor clock, so wait until the look has changed, not a fixed 170 ms.
+  await expect.poll(() => look(target), { message: `${what}: hover changes its look` }).not.toBe(rest);
+  await settled(target);
   const hovered = await look(target);
-  expect(hovered, `${what}: hover changes its look`).not.toBe(rest);
   if (press) {
     await page.mouse.down();
-    await page.waitForTimeout(120);
+    await expect.poll(() => look(target), { message: `${what}: press changes its look` }).not.toBe(hovered);
+    await settled(target);
     const pressed = await look(target);
     await page.mouse.move(2, 2); // let go elsewhere so nothing is clicked
     await page.mouse.up();
@@ -52,15 +58,12 @@ test("the page controls react: toggle, brand, Shut down, search, name form", asy
   // The knob itself ignores the pointer (the real switch input sits on top), so hover the control and read the knob.
   const knob = page.locator(".daynight-knob");
   await page.mouse.move(2, 2);
-  await page.waitForTimeout(80);
+  await settled(knob);
   const knobRest = await look(knob);
   await page.locator("label.daynight").hover();
-  await page.waitForTimeout(170);
-  const knobHover = await look(knob);
-  expect(knobHover, "toggle: hover changes its look").not.toBe(knobRest);
+  await expect.poll(() => look(knob), { message: "toggle: hover changes its look" }).not.toBe(knobRest);
   await page.mouse.down();
-  await page.waitForTimeout(120);
-  expect(Number(await knob.evaluate((el) => getComputedStyle(el).scale))).toBeLessThan(0.98); // squeezing toward 0.95
+  await expect.poll(async () => Number(await knob.evaluate((el) => getComputedStyle(el).scale))).toBeLessThan(0.98); // squeezing toward 0.95
   await page.mouse.move(2, 2);
   await page.mouse.up();
   await reacts(page, page.locator("a.brand"), "brand link");

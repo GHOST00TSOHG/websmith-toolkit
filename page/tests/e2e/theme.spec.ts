@@ -54,7 +54,7 @@ for (const theme of ["dark", "light"] as const) {
   test(`axe finds no accessibility violations in the ${theme} theme`, async ({ page }) => {
     await page.goto("./");
     await page.evaluate((t) => document.documentElement.setAttribute("data-theme", t), theme);
-    await page.waitForTimeout(700); // let the backdrop cross-fade finish
+    await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime ?? 0)).map((a) => a.finished.catch(() => null)))); // let the backdrop cross-fade finish
     const results = await new AxeBuilder({ page }).analyze();
     expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   });
