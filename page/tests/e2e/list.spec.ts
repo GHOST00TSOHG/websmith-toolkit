@@ -140,17 +140,29 @@ test("practice cards link to their source and show credit", async ({ page }) => 
 
 test("link labels match their targets", async ({ page }) => {
   await page.goto("./");
+  // One pass over the prerendered markup. Per-row locator trips exceeded the
+  // 45 s test budget on CI before the last tools were reached.
+  const rows = await page.evaluate(() =>
+    [...document.querySelectorAll("li.row")].map((row) => {
+      const link = row.querySelector(".row-source");
+      return {
+        id: row.getAttribute("data-id") ?? "",
+        href: link?.getAttribute("href") ?? null,
+        label: (link?.childNodes[0]?.textContent ?? "").trim(),
+      };
+    }),
+  );
+  expect(rows.length).toBe(manifest.items.length);
   for (const item of manifest.items) {
-    const link = page.locator(`#item-${item.id} .row-source`);
-    if ((await link.count()) === 0) continue;
-    const href = await link.getAttribute("href");
-    const label = await link.evaluate((el) => (el.childNodes[0]?.textContent ?? "").trim());
+    const row = rows.find((entry) => entry.id === item.id);
+    expect(row, item.id).toBeDefined();
+    if (row === undefined || row.href === null) continue;
     if (item.kind === "tool" || item.kind === "practice") {
-      expect(label, item.id).toBe("Website");
-      expect(href, item.id).toBe(item.url);
+      expect(row.label, item.id).toBe("Website");
+      expect(row.href, item.id).toBe(item.url);
     } else {
-      expect(label, item.id).toBe("Source");
-      expect(href, item.id).toContain("github.com/GHOST00TSOHG/websmith-toolkit/");
+      expect(row.label, item.id).toBe("Source");
+      expect(row.href, item.id).toContain("github.com/GHOST00TSOHG/websmith-toolkit/");
     }
   }
 });
