@@ -55,6 +55,9 @@ Name, theme, sync time and toolkit version carry over. A saved webhook, key and 
 - `tests/e2e/cloth.spec.ts` "ripples without folding over" fails now and then in Chromium.
 - The comment at the top of `.github/workflows/websmith-page.yml` still says "STAGED, NOT ACTIVE". Left alone.
 
+## CI lesson (Dec 6 2026)
+The first Playwright run on GitHub Actions (after PR #1 merged) failed `cloth.spec.ts` "the cloth loads only near the screen, then moves in the wind": after a 600 ms wall-clock wait, simulation time `t` had only advanced 0.2667 (32 steps of `1/120`). `t` moves on animation frames, not wall-clock, so a slow or bursty rAF (2 workers on the runner, software GL) can land at or under 0.3 — locally the same assert also failed at `0.29999999999999893` (exactly 36 steps). The test now polls until `t` has advanced more than 0.3 instead of waiting a fixed 600 ms. The 0.3 threshold is unchanged. The cloth code was not the regression; the test was already on main at `054afb3`.
+
 ## Next
 Owner: test the live page on iPhone and desktop (checklist items 7, 14). Decide whether to fix the three failing list specs.
 

@@ -38,10 +38,13 @@ test("the cloth loads only near the screen, then moves in the wind", async ({ pa
   await expect.poll(async () => (await state(page))?.frames ?? 0).toBeGreaterThan(20);
   expect(scripts.some((u) => /cloth-.*\.js/.test(u))).toBe(true);
   const a = await state(page);
-  await page.waitForTimeout(600);
-  const b = await state(page);
   expect(a?.mode).toMatch(/webgl2|canvas2d/);
-  expect((b?.t ?? 0) - (a?.t ?? 0)).toBeGreaterThan(0.3);
+  // t advances in 1/120 s steps on animation frames, not wall-clock. A fixed
+  // 600 ms wait can land at 0.3 or under when the runner delivers fewer frames.
+  await expect.poll(async () => {
+    const now = await state(page);
+    return (now?.t ?? 0) - (a?.t ?? 0);
+  }).toBeGreaterThan(0.3);
   await expect(page.locator("#cloth-stage")).toHaveAttribute("data-cloth", /webgl2|canvas2d/);
 });
 
