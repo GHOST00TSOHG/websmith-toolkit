@@ -156,7 +156,9 @@ test("link labels match their targets", async ({ page }) => {
   for (const item of manifest.items) {
     const row = rows.find((entry) => entry.id === item.id);
     expect(row, item.id).toBeDefined();
-    if (row === undefined || row.href === null) continue;
+    if (row === undefined) continue; // the toBeDefined above already failed
+    expect(row.href, `${item.id}: has a source or website link`).not.toBeNull();
+    if (row.href === null) continue;
     if (item.kind === "tool" || item.kind === "practice") {
       expect(row.label, item.id).toBe("Website");
       expect(row.href, item.id).toBe(item.url);
@@ -232,7 +234,7 @@ for (const theme of ["dark", "light"] as const) {
   test(`axe finds no violations on the list in the ${theme} theme`, async ({ page }) => {
     await page.goto("./");
     await page.evaluate((t) => document.documentElement.setAttribute("data-theme", t), theme);
-    await page.waitForTimeout(700);
+    await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime ?? 0)).map((a) => a.finished.catch(() => null)))); // let the backdrop cross-fade finish
     await page.locator("#item-skill-thinking-orbs button.row-open").click();
     const results = await new AxeBuilder({ page }).analyze();
     expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);

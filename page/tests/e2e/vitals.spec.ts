@@ -16,7 +16,9 @@ async function measure(page: Page, url: string): Promise<{ lcp: number; cls: num
     }).observe({ type: "layout-shift", buffered: true });
   });
   await page.goto(url);
-  await page.waitForTimeout(4500); // the whole intro plays out
+  // Opening ticks cap dt, so a slow runner plays the intro longer than its nominal 4.5 s: wait for the live stage.
+  await expect(page.locator("html")).toHaveAttribute("data-stage", "live", { timeout: 15_000 });
+  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime ?? 0)).map((a) => a.finished.catch(() => null))));
   return page.evaluate(() => {
     const v: unknown = Reflect.get(window, "__vitals");
     return { lcp: Number(Reflect.get(Object(v), "lcp")), cls: Number(Reflect.get(Object(v), "cls")) };
