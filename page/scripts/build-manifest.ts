@@ -16,8 +16,8 @@ import { TOOLKIT_PATHS } from "./toolkit-paths.ts";
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const OUT = "src/generated/toolkit.manifest.json";
 const LEDGER = "content/seen.json";
-const MAX_LINE = 100;
-const MAX_WORDS = 15;
+const MAX_LINE = 120;
+const MAX_WORDS = 18;
 const checkOnly = process.argv.includes("--check");
 
 function git(...args: string[]): string {

@@ -70,6 +70,10 @@ Samwise review follow-ups (Dec 8 2026), non-blocking, fixed as new commits:
 - `scripts/test-tool-licences.ts` (run by `npm run check`): `TOOL_LICENCES` must exactly match the documented set in `docs/coding-standards.md`, and made-up ids (`GPL-3.0`, `BSD-2-Clause`, `mit`) are rejected.
 - Correction (Dec 8 2026, 8:29 PM ET): Luis did not ask for an extra secondary-owner credit on Proscenium and does not want it. It was removed from the credit, and the hidden note in `tools/proscenium.md` was deleted. The credit is now SeungheonOh only.
 
+Spec change (Dec 8 2026, 8:30 PM ET, Luis via Orbit):
+- The Proscenium line now names the infinite canvas: "Spatial-layout inspiration (cards, shelf, cube, infinite canvas). Linux and Wayland only; won't run on Mac or iPad." (115 characters, 17 words). The plain-English cap rose from 100 to 120 characters and from 15 to 18 words (`scripts/build-manifest.ts`, `tests/e2e/manifest.spec.ts`, `CLAUDE.md`, `docs/PLAN.md`).
+- A tool or practice whose link is on github.com is labelled "GitHub" instead of "Website" (`sourceLinkLabel` in `scripts/prerender.ts`, derived from the URL host). Only Proscenium is affected; every other tool and practice row keeps "Website". `list.spec.ts` "link labels match their targets" checks this.
+
 ## Next
 Owner: test the live page on iPhone and desktop (checklist items 7, 14). Decide whether to fix the three failing list specs.
 
