@@ -65,6 +65,11 @@ After PR #2 merged, the Pages deploy failed `cloth.spec.ts` "the cloth ripples w
 ## Proscenium card (Dec 8 2026)
 One link-only tool row, `tools/proscenium.md`: a Linux Wayland compositor whose desktop scene is a React/TSX program, listed as an inspiration and reference for spatial and motion layouts (card, shelf and cube window motion, infinite canvas). No code is vendored. Credit: SeungheonOh, BSD-3-Clause. The row's "Website" link goes to the repository; "Code on GitHub" goes to the `webremote` branch (browser streaming over H.264). The one-line description says Linux and Wayland only and that it won't run on Mac or iPad. The credit line names Diamond as secondary owner for motion. `BSD-3-Clause` was added to the tool licence list in `src/core/manifest.ts` (type only in the page bundle).
 
+Samwise review follow-ups (Dec 8 2026), non-blocking, fixed as new commits:
+- `content/seen.json`: `tool-proscenium` had `addedAt`/`updatedAt` `2026-12-06T07:35:59-05:00` (the toolkit head at the time, because the ledger was written before the content commit). Regenerated after the commit; both dates are now `2026-12-08T19:50:15-05:00`, the git log date of `tools/proscenium.md`. Rule added to `docs/coding-standards.md`.
+- `scripts/test-tool-licences.ts` (run by `npm run check`): `TOOL_LICENCES` must exactly match the documented set in `docs/coding-standards.md`, and made-up ids (`GPL-3.0`, `BSD-2-Clause`, `mit`) are rejected.
+- The Diamond credit stays (Luis asked for it). A non-rendered HTML comment in the body of `tools/proscenium.md` says so; the tool body is not shown on the page.
+
 ## Next
 Owner: test the live page on iPhone and desktop (checklist items 7, 14). Decide whether to fix the three failing list specs.
 
