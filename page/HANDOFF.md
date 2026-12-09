@@ -62,6 +62,9 @@ Further wall-clock waits that assumed a frame or transition rate were converted 
 
 After PR #2 merged, the Pages deploy failed `cloth.spec.ts` "the cloth ripples without folding over, even in gusts and under taps" (`back` received 3, threshold still 0). This is a real tap-fold on the mobile layout (393 px wide, 26×22 grid), at the bottom free corners, not a wall-clock measurement flake. Locally the unchanged sim failed 8/40 (4 workers) and 7/20 (1 worker) with the test's taps; 0/16 with the same cadence and no taps; 2/12 at normal speed and 3/12 under 4× CPU throttle with taps. `cloth.ts` was left untouched because Luis likes how the cloth looks and moves. A parked sim-fix candidate (cap per-step speed at 0.2× grid spacing and re-run `untangle` until no triangle is flipped) gave 0 folds in 80 pokes on that mobile layout, but it would change how taps feel and needs Luis's OK before anyone applies it. The push-to-main deploy therefore omits only that one test (`--grep-invert` on its exact title). The PR Playwright check still runs it, unchanged.
 
+## Proscenium card (Dec 8 2026)
+One link-only tool row, `tools/proscenium.md`: a Linux Wayland compositor whose desktop scene is a React/TSX program, listed as an inspiration and reference for spatial and motion layouts (card, shelf and cube window motion, infinite canvas). No code is vendored. Credit: SeungheonOh, BSD-3-Clause. The row's "Website" link goes to the repository; "Code on GitHub" goes to the `webremote` branch (browser streaming over H.264). The one-line description says Linux and Wayland only and that it won't run on Mac or iPad. The credit line names Diamond as secondary owner for motion. `BSD-3-Clause` was added to the tool licence list in `src/core/manifest.ts` (type only in the page bundle).
+
 ## Next
 Owner: test the live page on iPhone and desktop (checklist items 7, 14). Decide whether to fix the three failing list specs.
 
