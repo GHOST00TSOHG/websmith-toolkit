@@ -160,7 +160,8 @@ test("link labels match their targets", async ({ page }) => {
     expect(row.href, `${item.id}: has a source or website link`).not.toBeNull();
     if (row.href === null) continue;
     if (item.kind === "tool" || item.kind === "practice") {
-      expect(row.label, item.id).toBe("Website");
+      // A link to the GitHub repository itself is labelled "GitHub"; every other tool or practice link is "Website".
+      expect(row.label, item.id).toBe(new URL(item.url).hostname === "github.com" ? "GitHub" : "Website");
       expect(row.href, item.id).toBe(item.url);
     } else {
       expect(row.label, item.id).toBe("Source");

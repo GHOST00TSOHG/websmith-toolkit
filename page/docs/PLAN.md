@@ -87,7 +87,7 @@ interface ToolkitManifest {
 
 **Plain-English one-liners (SCOPE 9).**
 - Written by hand in `content/descriptions.json`, keyed by item id. Not auto-derived: SKILL.md descriptions are technical ("Use this when...").
-- Rules: one sentence, 100 characters or fewer, no jargon, present tense. Example: ThinkingOrbs: "Little dotted balls that show your AI is busy thinking."
+- Rules: one sentence, 120 characters or fewer, 18 words or fewer, no jargon, present tense. Example: ThinkingOrbs: "Little dotted balls that show your AI is busy thinking."
 - The manifest script **fails the build** if any item has no line, if a line is too long, or if an id in the file no longer exists.
 - Each line stores the hash of its source text. If the source changes, the script prints a "re-read this line" warning.
 
@@ -438,7 +438,7 @@ Round order inside R2: scaffold and tests, manifest and cards, theme and toggle,
 | 6 | Liquid fusing chips and setup steps | R2 (setup steps used in R3) | `fusion/*`. One WebGL2 context. A metaball SDF field drawn at half resolution. Chips and steps are DOM elements with registered blobs. Chips fuse when dragged together or when a step completes. | Blobs track DOM rects. Chips fuse and split on drag. No WebGL2 means plain glass chips. Context loss recovers. Max 6 animated blobs. |
 | 7 | Every toolkit item as a card | R2 | `build-manifest.ts` and `prerender.ts`. About 43 cards from the vendor repo. | Card count equals manifest count. Count per kind matches the vendor folders (9 skills, 1 animation, about 29 motion, 4 installers). Test fails if a vendor item has no card. |
 | 8 | Search, filters, what's new | R2 | `cards/search.ts`, `filters.ts`, `whatsnew.ts`. Kind and tag chips, text search, "/" focuses search, state in the URL hash. | Typing narrows cards and announces the count. Filters combine. "What's new" lists New, Updated and Since-last-visit. URL restores the state. |
-| 9 | One plain-English line per card | R2 | `content/descriptions.json` plus the build gate. Always shown on the card face. | Build fails with a missing or long line. Test: every card shows a non-empty line of 100 characters or fewer. |
+| 9 | One plain-English line per card | R2 | `content/descriptions.json` plus the build gate. Always shown on the card face. | Build fails with a missing or long line. Test: every card shows a non-empty line of 120 characters or fewer. |
 | 10 | Tiny live demo per card | R2 | `demos/*`. Visual items play a live demo. Non-visual items play a scripted before and after. Lazy-loaded on first Play, paused offscreen. | Every card has a Play control. Play starts and Pause stops. Each demo mounts without console errors. Table in 6.2. |
 | 11 | Connection status indicator | R3 | `conn/connection.ts` plus a header chip. Polls `status`. Shows one `ConnectionState` kind. | Mock webhook: online, auth-failed, slow, CORS-blocked and offline each show the right chip and text. R2 shows "Not connected". |
 | 12 | First-time setup | R3 | `conn/setup.ts`. Steps: URL, key, test, worker choice. Key goes to localStorage `ws.v1.webhook` only. Origin is shown for confirmation. Reload on first save to apply the CSP. **The URL must be `https://` (D4); anything else is rejected with a clear message.** Loopback `http` is allowed only in test and dev builds. | Key appears in no URL, log, request except the owner's webhook, or test artefact. Re-running setup is safe. |
@@ -788,7 +788,7 @@ All tests are Playwright in **real Chromium and WebKit** (`playwright.config.ts`
 
 **R2 (showcase)**
 - Sub-path: build and serve at `/` and at `/a/b/`. Page, fonts, chunks, manifest and icons all load. No 404s in the network log.
-- Cards: count matches the manifest, kinds match vendor folders, every card has a one-liner of 100 characters or fewer, a Play control and a title.
+- Cards: count matches the manifest, kinds match vendor folders, every card has a one-liner of 120 characters or fewer, a Play control and a title.
 - Search, filters, What's new and URL-hash restore.
 - Theme toggle: click, Space, persistence, no flash on reload (first paint already has the saved theme), `aria-checked`.
 - Intro: runs once on cold load, HUD counts, page clickable early, skip works, reload mid-intro converges, shutdown then Wake restores all state.

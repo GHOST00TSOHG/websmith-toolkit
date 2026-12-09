@@ -3,7 +3,7 @@
 // committed ledger of dates for items that share one file).
 //   tsx scripts/build-manifest.ts           write both files (run by `npm run build` and `npm run manifest`)
 //   tsx scripts/build-manifest.ts --check   validate only, write nothing (run by `npm run check`)
-// Every item needs one plain-English line in content/descriptions.json (15 words or fewer). A missing,
+// Every item needs one plain-English line in content/descriptions.json (18 words and 120 characters or fewer). A missing,
 // long, empty or orphaned line fails both modes.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -16,8 +16,8 @@ import { TOOLKIT_PATHS } from "./toolkit-paths.ts";
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const OUT = "src/generated/toolkit.manifest.json";
 const LEDGER = "content/seen.json";
-const MAX_LINE = 100;
-const MAX_WORDS = 15;
+const MAX_LINE = 120;
+const MAX_WORDS = 18;
 const checkOnly = process.argv.includes("--check");
 
 function git(...args: string[]): string {

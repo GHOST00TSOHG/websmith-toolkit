@@ -118,8 +118,17 @@ function iconSprite(): string {
   return `<svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>${symbols}</defs></svg>`;
 }
 
-function sourceLinkLabel(item: Item): "Website" | "Source" {
-  return item.kind === "tool" || item.kind === "practice" ? "Website" : "Source";
+function sourceLinkLabel(item: Item): "Website" | "GitHub" | "Source" {
+  if (item.kind === "tool" || item.kind === "practice") {
+    // A tool whose link is its GitHub repository is labelled "GitHub", not "Website".
+    try {
+      if (new URL(item.url).hostname === "github.com") return "GitHub";
+    } catch {
+      // validated as https at build time; fall through to the default label
+    }
+    return "Website";
+  }
+  return "Source";
 }
 
 /** One row: the name is a real button that opens the row's details (with the Website or Source link) under it. */

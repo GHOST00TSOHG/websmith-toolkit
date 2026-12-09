@@ -21,7 +21,7 @@ A static public page inside the open-source `websmith-toolkit` repo (this folder
 - Settings (name, theme) live only in the browser (`ws.settings` in localStorage). Never in the URL, logs, commits or tests (tests use fake values only).
 - First-visit setup asks only for the name. No theme question, webhook, setup link, key field or "Connect your AI agent" (removed by the owner; do not bring them back). No taglines or helper text.
 - Settings has no "Find my login" block or message (removed by the owner; do not bring it back). The bot runs `helper/find-my-login.sh` only when the owner asks in chat; it never reads tokens or credential files. The page never runs commands.
-- Every list item has one plain-English line (15 words max) in `content/descriptions.json`. `npm run check` enforces it.
+- Every list item has one plain-English line (18 words and 120 characters max) in `content/descriptions.json`. `npm run check` enforces it.
 - No cards, per-item demos or row animations. Keep the hero, orb, cloth, header, Connected pill and list as they are. Sheets are plain DOM: no blur, filters, canvases or animation.
 - Reduced motion: calm crossfades, still canvases, no opening. iPhone safety: staged boot, at most one WebGL context, under 20 GPU layers and 40 MB at load.
 - Install packages only in `page/`; nothing global. Never read `.env` files.

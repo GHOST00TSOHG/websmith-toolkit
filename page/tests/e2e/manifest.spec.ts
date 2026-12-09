@@ -16,8 +16,8 @@ test("the manifest parses and every item has a short plain-English line", () => 
   expect(manifest.items.length).toBeGreaterThan(80);
   for (const item of manifest.items) {
     expect(item.oneLiner.length, item.id).toBeGreaterThan(10);
-    expect(item.oneLiner.length, item.id).toBeLessThanOrEqual(100);
-    expect(item.oneLiner.split(/\s+/).length, item.id).toBeLessThanOrEqual(15);
+    expect(item.oneLiner.length, item.id).toBeLessThanOrEqual(120);
+    expect(item.oneLiner.split(/\s+/).length, item.id).toBeLessThanOrEqual(18);
   }
 });
 

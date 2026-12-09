@@ -107,5 +107,6 @@
   "tool-prompt-kit": "React, shadcn and Tailwind components for building AI chat interfaces.",
   "tool-motion-primitives": "A free kit of animated React and Tailwind UI components, not the paid Pro set.",
   "tool-zola": "An open-source, self-hostable chat app that works with many AI models.",
-  "practice-js-size-budget-in-ci": "Fails a pull request when shipped mobile JavaScript grows more than 3%."
+  "practice-js-size-budget-in-ci": "Fails a pull request when shipped mobile JavaScript grows more than 3%.",
+  "tool-proscenium": "Spatial-layout inspiration (cards, shelf, cube, infinite canvas). Linux and Wayland only; won't run on Mac or iPad."
 }
