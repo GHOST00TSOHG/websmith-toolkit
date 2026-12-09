@@ -53,6 +53,11 @@ Short on purpose. When this and `docs/specs/SCOPE.md` disagree, SCOPE wins.
 - Playwright tests that assert motion or transitions wait on a state signal (`data-stage`, `expect.poll` on sim time or computed style, `Animation.finished` for finite animations). Do not use `waitForTimeout` or a fixed sleep to stand in for a frame rate or a transition length. Negative "nothing changes" checks may still use a short wait to prove a value stayed put.
 - CSS behaviour the list relies on (alternate-row hover and open fill, one-line ellipsis on desktop, wrap on a phone) must have a Playwright assertion.
 - Link labels match their targets: a product site is labelled "Website"; a path in this repository is labelled "Source".
+- For a tool or practice row, `sourceLinkLabel` (`scripts/prerender.ts`) returns "GitHub" when the link's hostname is exactly `github.com`, otherwise "Website"; if the URL fails to parse, it falls back to "Website".
+- A new link label updates the label rule above in the same commit.
+- A limit change (for example the plain-English line cap) updates the constant, the test and the docs in one commit.
+- A rerun of `cloth.spec.ts:97` "the cloth ripples without folding over, even in gusts and under taps" is reported as the known tap-fold flake.
+- A HANDOFF label description must match the rendered label.
 - One definition per concept: the licence list and the HTTPS URL validator live in `src/core/manifest.ts`. Licence on a tool card is `"MIT" | "Apache-2.0" | "BSD-3-Clause" | null`. Tests read tool-card text from the generated manifest, not a second table. The tool-licence allowlist has a test.
 - Tool credits name only people the upstream licence or history supports, or note that Luis asked for the extra name.
 - Tool and practice card URLs skip the third-party-host gate in `scripts/check-dist.ts` by design. A human must review each new `tools/*.md` or `practices/*.md` URL before it ships.
