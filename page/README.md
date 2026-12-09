@@ -20,7 +20,7 @@ cd page
 npm ci && npm run check && npm run build   # then: npm run check:dist
 ```
 
-- `npm run check`: validates the list against the toolkit (every item needs a line in `content/descriptions.json`, 15 words or fewer, no stale entries), types, lint, repo checks, contrast, licences, and the settings-migration unit tests.
+- `npm run check`: validates the list against the toolkit (every item needs a line in `content/descriptions.json`, 18 words and 120 characters or fewer, no stale entries), types, lint, repo checks, contrast, licences, and the settings-migration unit tests.
 - `npm run build`: regenerates `src/generated/toolkit.manifest.json` from the repo root, then builds static files into `dist/` with relative paths, so it works from any sub-path.
 - `npm run check:dist`: size budgets and the launch-gate scan of `dist/` (no secrets, notes, source maps, home paths, emails or third-party hosts; `connect-src` is `'self'` only).
 - `npm run dev`: local server (first free port from 5183). `npm test`: build, dist scan, Playwright in Chromium and WebKit.
