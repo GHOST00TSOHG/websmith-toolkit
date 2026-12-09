@@ -153,6 +153,11 @@ test("link labels match their targets", async ({ page }) => {
     }),
   );
   expect(rows.length).toBe(manifest.items.length);
+  // Named rows, checked directly: Proscenium links to its GitHub repository; the practice links to an X post.
+  const labelOf = (id: string) => rows.find((entry) => entry.id === id)?.label;
+  expect(labelOf("tool-proscenium"), "tool-proscenium").toBe("GitHub");
+  expect(labelOf("practice-js-size-budget-in-ci"), "practice-js-size-budget-in-ci").toBe("Website");
+  expect(labelOf("tool-neueface"), "tool-neueface").toBe("Website");
   for (const item of manifest.items) {
     const row = rows.find((entry) => entry.id === item.id);
     expect(row, item.id).toBeDefined();
