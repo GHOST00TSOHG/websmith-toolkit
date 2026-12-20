@@ -108,7 +108,7 @@ export function isHttpsUrl(value: string): boolean {
   }
 }
 
-export const TOOL_LICENCES = ["MIT", "Apache-2.0", "BSD-3-Clause"] as const;
+export const TOOL_LICENCES = ["MIT", "Apache-2.0", "BSD-3-Clause", "GPL-3.0", "Remotion License"] as const;
 export type ToolLicence = (typeof TOOL_LICENCES)[number];
 export function isToolLicence(value: string): value is ToolLicence {
   return TOOL_LICENCES.some((licence) => licence === value);
