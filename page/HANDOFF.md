@@ -72,7 +72,11 @@ Samwise review follow-ups (Dec 8 2026), non-blocking, fixed as new commits:
 
 Spec change (Dec 8 2026, 8:30 PM ET, Luis via Orbit):
 - The Proscenium line now names the infinite canvas: "Spatial-layout inspiration (cards, shelf, cube, infinite canvas). Linux and Wayland only; won't run on Mac or iPad." (115 characters, 17 words). The plain-English cap rose from 100 to 120 characters and from 15 to 18 words (`scripts/build-manifest.ts`, `tests/e2e/manifest.spec.ts`, `CLAUDE.md`, `docs/PLAN.md`).
-- A tool or practice whose link is on github.com is labelled "GitHub" instead of "Website" (`sourceLinkLabel` in `scripts/prerender.ts`, derived from the URL host). Only Proscenium is affected; every other tool and practice row keeps "Website". `list.spec.ts` "link labels match their targets" checks this.
+- A tool or practice whose link is on github.com is labelled "GitHub" instead of "Website" (`sourceLinkLabel` in `scripts/prerender.ts`, derived from the URL host). Rows whose link is a GitHub repository are labelled "GitHub" (Proscenium, and since Dec 20 2026 Awesome DESIGN.md and Anthropic Skills); every other tool and practice row keeps "Website". `list.spec.ts` "link labels match their targets" checks this.
+
+## Standout design-skill repos (Dec 20 2026)
+Seven link-only tool rows, no code vendored, approved by the owner via Orbit on Dec 20 2026: `tools/impeccable.md` (Apache-2.0, Paul Bakaus), `tools/emil-kowalski-skills.md` (MIT, Emil Kowalski), `tools/make-interfaces-feel-better.md` (MIT, Jakub Krehel), `tools/awesome-design-md.md` (MIT, VoltAgent), `tools/design-md.md` (Apache-2.0, Google), `tools/vercel-agent-skills.md` (Vercel) and `tools/anthropic-skills.md` (Anthropic). The last two show no licence: `vercel-labs/agent-skills` has no LICENSE file (its README says MIT), and `anthropics/skills` has no repo-wide licence (many skills carry their own Apache 2.0 file). Rows whose link is the GitHub repository (Awesome DESIGN.md, Anthropic Skills) are labelled "GitHub"; the other five link a product or docs site and are labelled "Website". `ibelick/ui-skills` was already listed and was not re-added.
+Also folded in Samwise's two Dec 9 wording notes: `docs/coding-standards.md` line 55 now names the "GitHub" label, and line 59 no longer calls the known tap-fold a flake.
 
 ## Next
 Owner: test the live page on iPhone and desktop (checklist items 7, 14). Decide whether to fix the three failing list specs.
