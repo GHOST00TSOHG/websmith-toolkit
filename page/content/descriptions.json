@@ -108,5 +108,12 @@
   "tool-motion-primitives": "A free kit of animated React and Tailwind UI components, not the paid Pro set.",
   "tool-zola": "An open-source, self-hostable chat app that works with many AI models.",
   "practice-js-size-budget-in-ci": "Fails a pull request when shipped mobile JavaScript grows more than 3%.",
-  "tool-proscenium": "Spatial-layout inspiration (cards, shelf, cube, infinite canvas). Linux and Wayland only; won't run on Mac or iPad."
+  "tool-proscenium": "Spatial-layout inspiration (cards, shelf, cube, infinite canvas). Linux and Wayland only; won't run on Mac or iPad.",
+  "tool-impeccable": "A design skill for coding agents that critiques, polishes and audits interfaces and catches generic AI-looking design.",
+  "tool-emil-kowalski-skills": "Skills for designers and engineers on animation, gestures, motion review, layout shift and UI polish.",
+  "tool-make-interfaces-feel-better": "An agent skill for polishing interfaces that feel off, covering interactions, feedback, motion, type and icons.",
+  "tool-awesome-design-md": "A collection of DESIGN.md files describing popular brand design systems, for coding agents to match.",
+  "tool-design-md": "Google's format for describing a visual identity to coding agents, so they understand a design system.",
+  "tool-vercel-agent-skills": "Vercel's agent skills, including Web Interface Guidelines for UI review, React best practices and composition patterns.",
+  "tool-anthropic-skills": "Anthropic's public agent skills, including frontend design, canvas design and theme factory."
 }
