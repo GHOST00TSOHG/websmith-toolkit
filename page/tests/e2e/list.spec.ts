@@ -158,6 +158,9 @@ test("link labels match their targets", async ({ page }) => {
   expect(labelOf("tool-proscenium"), "tool-proscenium").toBe("GitHub");
   expect(labelOf("practice-js-size-budget-in-ci"), "practice-js-size-budget-in-ci").toBe("Website");
   expect(labelOf("tool-neueface"), "tool-neueface").toBe("Website");
+  // Rows added as GitHub links, checked by name rather than only by the hostname loop below.
+  expect(labelOf("tool-awesome-design-md"), "tool-awesome-design-md").toBe("GitHub");
+  expect(labelOf("tool-anthropic-skills"), "tool-anthropic-skills").toBe("GitHub");
   for (const item of manifest.items) {
     const row = rows.find((entry) => entry.id === item.id);
     expect(row, item.id).toBeDefined();

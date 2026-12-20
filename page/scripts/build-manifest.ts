@@ -326,6 +326,22 @@ for (const [from, to] of Object.entries(relations)) {
   for (const t of to) if (!ids.has(t)) problems.push(`relations: ${from} points at unknown ${t}`);
 }
 for (const kit of kitTable) for (const s of kit.skills) if (!ids.has(s)) problems.push(`kits/README.md lists ${s} under ${kit.dir}, but there is no such skill`);
+// Two tool rows must not link the same place: every url and repo across tools/ is unique, ignoring case,
+// a trailing slash and a leading www. The same row may repeat its own url as its repo.
+{
+  const owners = new Map<string, string>();
+  const key = (u: string): string => u.toLowerCase().replace(/\/$/, "").replace(/^(https:\/\/)www\./, "$1");
+  for (const d of drafts) {
+    if (d.kind !== "tool") continue;
+    const own = new Set([d.extra["url"], d.extra["repo"]].filter((v): v is string => typeof v === "string").map(key));
+    for (const k of own) {
+      const other = owners.get(k);
+      if (other !== undefined && other !== d.sourcePath) problems.push(d.sourcePath + " and " + other + " both link " + k);
+      else owners.set(k, d.sourcePath);
+    }
+  }
+}
+
 if (problems.length > 0) fail(`\n  ${problems.join("\n  ")}`);
 
 // ---- ledger and dates

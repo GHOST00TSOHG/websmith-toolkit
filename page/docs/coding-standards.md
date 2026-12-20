@@ -58,7 +58,7 @@ Short on purpose. When this and `docs/specs/SCOPE.md` disagree, SCOPE wins.
 - A limit change (for example the plain-English line cap) updates the constant, the test and the docs in one commit.
 - A rerun of `cloth.spec.ts:97` "the cloth ripples without folding over, even in gusts and under taps" is reported as the known tap-fold.
 - A HANDOFF label description must match the rendered label.
-- One definition per concept: the licence list and the HTTPS URL validator live in `src/core/manifest.ts`. Licence on a tool card is `"MIT" | "Apache-2.0" | "BSD-3-Clause" | null`. Tests read tool-card text from the generated manifest, not a second table. The tool-licence allowlist has a test.
+- One definition per concept: the licence list and the HTTPS URL validator live in `src/core/manifest.ts`. Licence on a tool card is `"MIT" | "Apache-2.0" | "BSD-3-Clause" | "GPL-3.0" | "Remotion License" | null`. Tests read tool-card text from the generated manifest, not a second table. The tool-licence allowlist has a test.
 - Tool credits name only people the upstream licence or history supports, or note that Luis asked for the extra name.
 - Tool and practice card URLs skip the third-party-host gate in `scripts/check-dist.ts` by design. A human must review each new `tools/*.md` or `practices/*.md` URL before it ships.
 - Vendored third-party folders keep a LICENSE identical to the shared upstream copy and a NOTICE that names the pinned commit. `check-licenses.ts` enforces this. Do not patch upstream files; record known gaps in that folder's NOTICE. If a scanner hits a fake secret in vendored test fixtures, allowlist the path (see `.gitleaks.toml`) rather than editing the file.

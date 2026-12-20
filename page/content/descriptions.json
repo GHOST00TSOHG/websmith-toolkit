@@ -115,5 +115,11 @@
   "tool-awesome-design-md": "A collection of DESIGN.md files describing popular brand design systems, for coding agents to match.",
   "tool-design-md": "Google's format for describing a visual identity to coding agents, so they understand a design system.",
   "tool-vercel-agent-skills": "Vercel's agent skills, including Web Interface Guidelines for UI review, React best practices and composition patterns.",
-  "tool-anthropic-skills": "Anthropic's public agent skills, including frontend design, canvas design and theme factory."
+  "tool-anthropic-skills": "Anthropic's public agent skills, including frontend design, canvas design and theme factory.",
+  "tool-blender-skills": "Specialist Blender skills for coding agents, covering a pipeline from blockout to engine export.",
+  "tool-mcp-for-blender": "A community plugin that lets an AI assistant control Blender 3D. Not made by the Blender Foundation.",
+  "tool-spark": "An advanced 3D Gaussian splatting renderer for Three.js, for showing splat scenes on the web.",
+  "tool-hyperframes": "An open-source framework by HeyGen that turns HTML, CSS and animations into MP4 video.",
+  "tool-remotion": "Makes videos programmatically with React. Free for individuals and teams up to 3; larger companies pay.",
+  "tool-open-design": "A local-first, open-source workspace where people and AI agents design websites, apps and videos together."
 }

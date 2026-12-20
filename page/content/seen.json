@@ -512,33 +512,48 @@
     },
     "tool-anthropic-skills": {
       "hash": "c8cd063a1e4910ed",
-      "addedAt": "2026-12-20T16:57:34-05:00",
-      "updatedAt": "2026-12-20T16:57:34-05:00"
+      "addedAt": "2026-12-20T17:17:03-05:00",
+      "updatedAt": "2026-12-20T17:17:03-05:00"
     },
     "tool-awesome-design-md": {
       "hash": "56e6cae70a765b64",
-      "addedAt": "2026-12-20T16:57:34-05:00",
-      "updatedAt": "2026-12-20T16:57:34-05:00"
+      "addedAt": "2026-12-20T17:17:03-05:00",
+      "updatedAt": "2026-12-20T17:17:03-05:00"
+    },
+    "tool-blender-skills": {
+      "hash": "28ece0a226d9f8bb",
+      "addedAt": "2026-12-20T17:17:03-05:00",
+      "updatedAt": "2026-12-20T17:17:03-05:00"
     },
     "tool-design-md": {
       "hash": "603a5c6bbb7cec90",
-      "addedAt": "2026-12-20T16:57:34-05:00",
-      "updatedAt": "2026-12-20T16:57:34-05:00"
+      "addedAt": "2026-12-20T17:17:03-05:00",
+      "updatedAt": "2026-12-20T17:17:03-05:00"
     },
     "tool-emil-kowalski-skills": {
       "hash": "3a01f99e29d8dd49",
-      "addedAt": "2026-12-20T16:57:34-05:00",
-      "updatedAt": "2026-12-20T16:57:34-05:00"
+      "addedAt": "2026-12-20T17:17:03-05:00",
+      "updatedAt": "2026-12-20T17:17:03-05:00"
+    },
+    "tool-hyperframes": {
+      "hash": "17df774ed337d00a",
+      "addedAt": "2026-12-20T17:17:03-05:00",
+      "updatedAt": "2026-12-20T17:17:03-05:00"
     },
     "tool-impeccable": {
       "hash": "bcc568ae302092f9",
-      "addedAt": "2026-12-20T16:57:34-05:00",
-      "updatedAt": "2026-12-20T16:57:34-05:00"
+      "addedAt": "2026-12-20T17:17:03-05:00",
+      "updatedAt": "2026-12-20T17:17:03-05:00"
     },
     "tool-make-interfaces-feel-better": {
       "hash": "d859af473d10dbd0",
-      "addedAt": "2026-12-20T16:57:34-05:00",
-      "updatedAt": "2026-12-20T16:57:34-05:00"
+      "addedAt": "2026-12-20T17:17:03-05:00",
+      "updatedAt": "2026-12-20T17:17:03-05:00"
+    },
+    "tool-mcp-for-blender": {
+      "hash": "b45ab22e6c1bf1a6",
+      "addedAt": "2026-12-20T17:17:03-05:00",
+      "updatedAt": "2026-12-20T17:17:03-05:00"
     },
     "tool-mesurer": {
       "hash": "1e5f49fdb4fc320d",
@@ -555,6 +570,11 @@
       "addedAt": "2026-12-06T07:11:35-05:00",
       "updatedAt": "2026-12-06T07:11:35-05:00"
     },
+    "tool-open-design": {
+      "hash": "7beba18db3225610",
+      "addedAt": "2026-12-20T17:17:03-05:00",
+      "updatedAt": "2026-12-20T17:17:03-05:00"
+    },
     "tool-prompt-kit": {
       "hash": "ed25cc4aa486a750",
       "addedAt": "2026-12-06T07:11:35-05:00",
@@ -565,6 +585,16 @@
       "addedAt": "2026-12-09T07:21:54-05:00",
       "updatedAt": "2026-12-09T07:21:54-05:00"
     },
+    "tool-remotion": {
+      "hash": "f47a5d5be38e5b48",
+      "addedAt": "2026-12-20T17:17:03-05:00",
+      "updatedAt": "2026-12-20T17:17:03-05:00"
+    },
+    "tool-spark": {
+      "hash": "9bdbf8c23782407c",
+      "addedAt": "2026-12-20T17:17:03-05:00",
+      "updatedAt": "2026-12-20T17:17:03-05:00"
+    },
     "tool-ui-skills": {
       "hash": "388563d2f74b4756",
       "addedAt": "2026-12-06T07:11:35-05:00",
@@ -572,8 +602,8 @@
     },
     "tool-vercel-agent-skills": {
       "hash": "5e144ee6deed8b7c",
-      "addedAt": "2026-12-20T16:57:34-05:00",
-      "updatedAt": "2026-12-20T16:57:34-05:00"
+      "addedAt": "2026-12-20T17:17:03-05:00",
+      "updatedAt": "2026-12-20T17:17:03-05:00"
     },
     "tool-zola": {
       "hash": "174d0813f1d3f51e",
